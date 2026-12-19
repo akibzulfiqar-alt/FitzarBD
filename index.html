@@ -49,10 +49,10 @@ input,select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1p
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:14px 2px;font:inherit;font-size:.84rem;color:var(--mut);cursor:pointer}
 nav .on{color:var(--ink);font-weight:600;box-shadow:inset 0 3px 0 var(--mus)}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:.5em 0;color:var(--mut)}.card2{margin-bottom:14px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:.5em 0;color:var(--mut)}.card2{margin-bottom:14px}dialog{border:0;border-radius:6px;padding:0;max-width:520px;width:calc(100% - 24px);max-height:90vh;background:var(--paper);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}.sh{padding:16px}.media{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:var(--g2)}.two{display:flex;gap:10px;margin:10px 0}.two>div{flex:1}.two img{width:100%;border-radius:6px;display:block}.good{color:var(--g);font-weight:600}.bad{color:var(--red);font-weight:600}.cue{margin:.25em 0}
 :focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div id="app"></div><div id="toast" hidden role="status"></div>
+</style></head><body><div id="app"></div><div id="toast" hidden role="status"></div><dialog id="sheet"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const CFG={url:"https://wpxcxxgbcxcoxthnfbat.supabase.co",key:"sb_publishable_Ted3QRR1oDPNslJ3wWFj1w_dJIa9hDB"};
@@ -73,7 +73,7 @@ const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const fmt=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const day=()=>fmt(new Date()),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return fmt(x)};
 const hr=new Date().getHours();
-let sb,prof,foods=[],exs=[],gyms=[],trs=[],gq="",gw=false,sec="guide",tab="today",sel=null,q="",mt=hr<11?"b":hr<16?"l":hr<19?"s":"d",tt;
+let sb,prof,foods=[],exs=[],gyms=[],trs=[],gq="",gw=false,sec="plan",tab="today",sel=null,q="",mt=hr<11?"b":hr<16?"l":hr<19?"s":"d",tt;
 
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 async function boot(){
@@ -145,7 +145,7 @@ function workView(){
 function hint(){
  const id=$("#wf").ex.value,ex=exs.find(x=>x.id==id),d=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0],b=bestOf(id);
  $("#last").textContent=d?`আগেরবার (${bn(d.day)}): ${bn(d.sets)}×${bn(d.reps)}, ${bn(d.weight_kg)} কেজি। সেরা: ${bn(b)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
- $("#tip").innerHTML=(TIPS[ex?.name_en]?esc(TIPS[ex.name_en]):"")+(ex?.video_url?` <a href="${esc(ex.video_url)}" target=_blank rel=noopener>ভিডিও দেখুন</a>`:"");
+ $("#tip").innerHTML=(TIPS[ex?.name_en]?esc(TIPS[ex.name_en])+" ":"")+(ex?`<button type=button class=add data-info=${ex.id}>সঠিক ও ভুল ফর্ম দেখুন</button>`:"");
 }
 function foodView(){
  const m=guest.meals.filter(r=>r.day===day()),{kc,pr}=stats(day());
@@ -185,6 +185,7 @@ function moreView(){
  const w7=[0,1,2,3,4,5,6].map(ago),wd=new Set(guest.workouts.filter(r=>w7.includes(r.day)).map(r=>r.day)).size,hit=w7.filter(d=>stats(d).pr>=prof.protein_target*.9).length;
  const ms=guest.measurements.filter(x=>x.weight_kg).sort((a,b)=>a.day.localeCompare(b.day)),dw=ms.length>1?ms.at(-1).weight_kg-ms.at(-2).weight_kg:null;
  const body={
+ plan:planBody(),
  guide:`<div class=panel><b>এই সপ্তাহের চেক-ইন</b><p style="margin:.4em 0">ওয়ার্কআউট করেছেন <b>${bn(wd)}</b> দিন (লক্ষ্য ৩ দিন)। প্রোটিন লক্ষ্যের কাছাকাছি ছিল <b>${bn(hit)}</b> দিন।${dw!=null?` শেষ দুই মাপের মধ্যে ওজন ${dw>0?"বেড়েছে":dw<0?"কমেছে":"একই আছে"} ${dw?bn(Math.abs(dw).toFixed(1))+" কেজি":""}।`:""}</p><p class=mut style="margin:0">${wd>=3?"লক্ষ্য পূরণ হয়েছে। সামনের সপ্তাহে একটু ওজন বাড়িয়ে দেখুন।":`লক্ষ্যে পৌঁছাতে আর ${bn(3-wd)} দিন বাকি। হালকা ওজনে হলেও যান।`}</p></div>
  <details open><summary>প্রথম সপ্তাহে কী করবেন</summary><p>দিন A, B, C ঘুরিয়ে সপ্তাহে ৩ দিন করুন। প্রতিটি ব্যায়ামে ৩ সেট, ১০ রেপ। ওজন এত হালকা রাখুন যেন শেষ রেপও সহজে হয়।</p></details>
  <details><summary>আগে ফর্ম, পরে ওজন</summary><p>ভুল ভঙ্গিতে বেশি ওজন তুললে চোট লাগে। ওয়ার্কআউট ট্যাবে প্রতিটি ব্যায়ামের নিচে ছোট টিপ আছে। বুঝতে না পারলে ট্রেইনারকে একবার দেখিয়ে নিন।</p></details>
@@ -201,16 +202,49 @@ function moreView(){
  <p class=mut>যাচাইকৃত বিক্রেতার তালিকা পরে আসছে। কোনো সাপ্লিমেন্ট শুরুর আগে ডাক্তার বা পুষ্টিবিদের সঙ্গে কথা বলুন।</p>`,
  gym:`<input id=gq class=search placeholder="জিম বা এলাকা খুঁজুন" value="${esc(gq)}"><div class=chips><button class="chip ${gw?"on":""}" data-gw=1>মহিলাদের সময় আছে</button></div><div id=gl></div>`,
  tr:trs.length?trs.map(t=>`<div class=li><span><b>${esc(t.name)}</b><br><small>${esc(t.specialty)}${t.city?", "+esc(t.city):""}</small>${t.price_monthly?`<br><small>মাসিক ${bn(t.price_monthly)} টাকা</small>`:""}${t.bio?`<br><small>${esc(t.bio)}</small>`:""}</span>${t.contact?`<small>${esc(t.contact)}</small>`:""}</div>`).join(""):"<p class=mut>ট্রেইনারের তালিকা এখনো তৈরি হচ্ছে। শীঘ্রই এখানে ট্রেইনারের প্রোফাইল, ফি আর যোগাযোগ দেখতে পারবেন।</p>"}[sec];
- shell(`<h1>আরও</h1><div class=chips>${[["guide","শুরুর গাইড"],["sup","সাপ্লিমেন্ট"],["gym","জিম খুঁজুন"],["tr","ট্রেইনার"]].map(([k,l])=>`<button class="chip ${sec==k?"on":""}" data-sec=${k}>${l}</button>`).join("")}</div><div style="margin-top:12px">${body}</div>`);
+ shell(`<h1>আরও</h1><div class=chips>${[["plan","আমার প্ল্যান"],["guide","শুরুর গাইড"],["sup","সাপ্লিমেন্ট"],["gym","জিম খুঁজুন"],["tr","ট্রেইনার"]].map(([k,l])=>`<button class="chip ${sec==k?"on":""}" data-sec=${k}>${l}</button>`).join("")}</div><div style="margin-top:12px">${body}</div>`);
  if(sec=="gym")gymList();
+ if(sec=="plan")$("#pf").onsubmit=e=>{e.preventDefault();const f=e.target;guest.plan={lv:f.lv.value,dy:+f.dy.value,pl:f.pl.value};saveData();moreView();toast("প্ল্যান তৈরি হয়েছে")};
+}
+const CUES={"Squat":"পিঠ সোজা, বুক উঁচু|হাঁটু পায়ের আঙুলের লাইনে|গোড়ালি মাটিতে#হাঁটু ভেতরে ঢুকে যাওয়া|পিঠ কুঁজো হওয়া|গোড়ালি উঠে যাওয়া","Leg Press":"পিঠ আর কোমর সিটে লাগানো|হাঁটু পায়ের আঙুলের দিকে|নিয়ন্ত্রণে নামা#কোমর সিট থেকে উঠে যাওয়া|হাঁটু পুরো লক করা|হাঁটু ভেতরে ঢোকা","Romanian Deadlift":"পিঠ সোজা|কোমর পেছনে ঠেলে নামা|বার পায়ের কাছ দিয়ে#পিঠ কুঁজো করা|বার শরীর থেকে দূরে|হাঁটু বেশি ভাঁজ করে স্কোয়াট বানানো","Bench Press":"কাঁধ পেছনে-নিচে|কব্জি সোজা|বার বুকের নিচের দিকে নামে#কোমর বেঞ্চ থেকে তোলা|কনুই পুরো দুই পাশে মেলে দেওয়া|বার বাউন্স করানো","Incline Dumbbell Press":"কনুই শরীর থেকে ৪৫ ডিগ্রির মতো|ধীরে নামা|কব্জি সোজা#কনুই একদম পাশে ছড়ানো|ডাম্বেল ঝাঁকুনি দিয়ে তোলা|কাঁধ কানের দিকে তোলা","Push-up":"মাথা থেকে গোড়ালি এক লাইন|কনুই শরীরের কাছে|বুক মাটির কাছে নামে#কোমর ঝুলে পড়া|কোমর উঁচু হয়ে যাওয়া|অর্ধেক নামা","Overhead Press":"পেট শক্ত|হাত মাথার ওপর সোজা|কব্জি কনুইয়ের ওপরে#কোমর পেছনে বাঁকানো|ঝাঁকুনি দিয়ে তোলা|কনুই বেশি সামনে","Lateral Raise":"হালকা ওজন|কাঁধের উচ্চতা পর্যন্ত|ধীরে নামা#ঝাঁকুনি দেওয়া|কাঁধ কানের দিকে তোলা|কাঁধের ওপরে তোলা","Lat Pulldown":"বার বুকের ওপরের দিকে টানা|কাঁধ নিচে|সামান্য পেছনে হেলা#বার ঘাড়ের পেছনে টানা|শরীর বেশি দোলানো|কাঁধ কানের দিকে","Seated Row":"পিঠ সোজা|কাঁধের ব্লেড চাপা|ধীরে ফেরা#পিঠ কুঁজো করা|শরীর দোলানো|কাঁধ উঁচু করা","Bicep Curl":"কনুই পাশে স্থির|ধীরে তোলা-নামা|কব্জি সোজা#কনুই সামনে সরানো|শরীর দোলানো|পুরো নামার আগে থামা","Triceps Pushdown":"কনুই পাশে আটকানো|নিচে পুরো সোজা|কাঁধ স্থির#কনুই ছড়ানো|শরীর ঝুঁকিয়ে চাপ দেওয়া|ঝাঁকুনি","Plank":"মাথা থেকে গোড়ালি এক লাইন|পেট শক্ত|কাঁধ কনুইয়ের ঠিক ওপরে#কোমর ঝুলে পড়া|কোমর উঁচু করা|নিঃশ্বাস আটকে রাখা","Crunch":"পেটের পেশি দিয়ে কাঁধ তোলা|ধীরে নামা|কোমর মাটিতে#ঘাড় টানা|ঝাঁকুনি দিয়ে ওঠা|পুরো উঠে বসা","Lunge":"সামনের হাঁটু পায়ের আঙুলের ওপর|পিঠ সোজা|ভারসাম্য রেখে নামা#হাঁটু আঙুল ছাড়িয়ে যাওয়া|শরীর সামনে ঝুঁকে পড়া|খুব ছোট ধাপ","Glute Bridge":"গোড়ালি নিতম্বের কাছে|নিতম্ব চেপে ওপরে তোলা|হাঁটু থেকে কাঁধ এক লাইন#কোমর বেশি বাঁকানো|পা অনেক দূরে|ঘাড় তুলে রাখা","Mountain Climber":"হাত কাঁধের নিচে|কোমর স্থির|হাঁটু ধীরে বুকের দিকে#কোমর উঁচু করা|কোমর ঝুলে পড়া|তাড়াহুড়ায় ভঙ্গি নষ্ট","Superman":"ধীরে হাত-পা তোলা|ঘাড় নিরপেক্ষ|২ সেকেন্ড ধরে রাখা#ঘাড় বেশি পেছনে বাঁকানো|ঝাঁকুনি দিয়ে তোলা|কোমরে ব্যথা হওয়া পর্যন্ত তোলা"};
+const PG={g:{2:[["Squat","Bench Press","Lat Pulldown","Plank"],["Leg Press","Overhead Press","Seated Row","Crunch"]],3:[PLAN.A,PLAN.B,PLAN.C],4:[["Bench Press","Lat Pulldown","Overhead Press","Bicep Curl","Triceps Pushdown"],["Squat","Romanian Deadlift","Plank"],["Incline Dumbbell Press","Seated Row","Lateral Raise","Bicep Curl"],["Leg Press","Romanian Deadlift","Crunch"]]},
+ h:{2:[["Squat","Push-up","Glute Bridge","Plank"],["Lunge","Superman","Mountain Climber","Crunch"]],3:[["Squat","Push-up","Plank"],["Lunge","Glute Bridge","Superman"],["Push-up","Mountain Climber","Crunch"]],4:[["Squat","Lunge","Glute Bridge"],["Push-up","Superman","Plank"],["Squat","Glute Bridge","Mountain Climber"],["Push-up","Lunge","Crunch"]]}};
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+function embed(u){u=safe(u);const m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+ return m?`<iframe class=media src="https://www.youtube-nocookie.com/embed/${m[1]}" title="ব্যায়ামের ভিডিও" allowfullscreen loading=lazy></iframe>`:/\.(mp4|webm)(\?|$)/i.test(u)?`<video class=media src="${esc(u)}" controls playsinline preload=metadata></video>`:""}
+function openInfo(id){
+ const x=exs.find(e=>e.id==id);if(!x)return;
+ const [r,w]=(CUES[x.name_en]||"#").split("#").map(t=>t?t.split("|"):[]),ir=safe(x.img_right),iw=safe(x.img_wrong);
+ $("#sheet").innerHTML=`<div class=sh><h1 style="font-size:1.3rem;margin:0">${esc(x.name_bn)}</h1><p class=mut style="margin:0 0 10px">${esc(x.muscle||"")}</p>
+ ${embed(x.video_url)||'<p class=mut>এই ব্যায়ামের ভিডিও এখনো যোগ হয়নি।</p>'}
+ ${ir||iw?`<div class=two>${ir?`<div><img src="${esc(ir)}" alt="সঠিক ফর্ম" loading=lazy><span class=good>সঠিক</span></div>`:""}${iw?`<div><img src="${esc(iw)}" alt="ভুল ফর্ম" loading=lazy><span class=bad>ভুল</span></div>`:""}</div>`:""}
+ <h2 class=good style="margin-top:1em">সঠিক ফর্ম</h2>${r.map(t=>`<p class=cue>✓ ${esc(t)}</p>`).join("")||'<p class=mut>তথ্য আসছে।</p>'}
+ <h2 class=bad>এগুলো ভুল</h2>${w.map(t=>`<p class=cue>✗ ${esc(t)}</p>`).join("")}
+ <button class=btn data-close=1>বন্ধ করুন</button></div>`;$("#sheet").showModal();
+}
+function planBody(){
+ const p=guest.plan,sl=(v,k)=>p&&p[k]==v?" selected":"";
+ const form=`<form id=pf class=panel><p class=mut style="margin-top:0">নাম, ওজন আর লক্ষ্য আপনার প্রোফাইল থেকে নেওয়া হচ্ছে। বাকিটা বেছে নিন।</p>
+ <label>অভিজ্ঞতা<select name=lv><option value=b${sl("b","lv")}>নতুন (০-৩ মাস)<option value=m${sl("m","lv")}>মাঝারি</select></label>
+ <div class=row><label>সপ্তাহে<select name=dy>${[2,3,4].map(n=>`<option value=${n}${p&&p.dy==n?" selected":""}>${bn(n)} দিন`).join("")}</select></label>
+ <label>কোথায়<select name=pl><option value=g${sl("g","pl")}>জিমে<option value=h${sl("h","pl")}>বাসায়, যন্ত্র ছাড়া</select></label></div>
+ <button class=btn>${p?"প্ল্যান আবার বানান":"প্ল্যান বানান"}</button></form>`;
+ if(!p)return form+'<p class=mut>প্ল্যান বানালে প্রতিটি ব্যায়ামের সেট-রেপ আর সঠিক ও ভুল ফর্ম এখানে দেখতে পাবেন।</p>';
+ const days=PG[p.pl][p.dy],sets=p.lv=="b"?2:3,reps={lose:"১২-১৫",gain:"৮-১২",fit:"১০-১২"}[prof.goal]||"১০-১২",timed=["Plank","Mountain Climber"];
+ return form+`<h2 style="margin-top:.4em">আপনার প্ল্যান: সপ্তাহে ${bn(p.dy)} দিন, ${p.pl=="g"?"জিমে":"বাসায়"}</h2>
+ ${days.map((d,i)=>`<details ${i==0?"open":""}><summary>দিন ${"ABCD"[i]}</summary>${d.map(n=>{const x=exs.find(e=>e.name_en==n);if(!x)return"";
+  return `<div class=li><span>${esc(x.name_bn)}<br><small>${bn(sets)} সেট × ${timed.includes(n)?(p.lv=="b"?"২০-৩০ সেকেন্ড":"৪০-৬০ সেকেন্ড"):reps+" রেপ"}</small></span><button class=add data-info=${x.id}>ফর্ম দেখুন</button></div>`}).join("")}</details>`).join("")}
+ <p class=mut>${p.lv=="b"?"প্রথম ২ সপ্তাহ খুব হালকা ওজনে শুধু ফর্ম শিখুন। ":""}দুই ওয়ার্কআউটের মাঝে অন্তত একদিন বিশ্রাম নিন। শরীরে সমস্যা থাকলে শুরুর আগে ডাক্তারের পরামর্শ নিন।</p>`;
 }
 app.onclick=e=>{
- const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del],[data-q],[data-mt],[data-sec],[data-gw]");if(!t)return;
+ const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del],[data-q],[data-mt],[data-sec],[data-gw],[data-info],[data-close]");if(!t)return;
  if(t.dataset.t){tab=t.dataset.t;show();scrollTo(0,0)}
  else if(t.dataset.ex){const s=$("#wf").ex;s.value=t.dataset.ex;sel=s.value;hint();$("#wf").scrollIntoView({behavior:"smooth"})}
  else if(t.dataset.food){guest.meals.push({id:uid(),food_id:+t.dataset.food,qty:1,day:day(),mt});saveData();foodView();toast("যোগ হয়েছে")}
  else if(t.dataset.mt){mt=t.dataset.mt;foodView()}
  else if(t.dataset.q){const [id,dl]=t.dataset.q.split(":"),r=guest.meals.find(x=>String(x.id)===id);if(r){r.qty+=+dl;if(r.qty<=0)guest.meals=guest.meals.filter(x=>x!==r);saveData();foodView()}}
+ else if(t.dataset.info){openInfo(t.dataset.info)}
+ else if(t.dataset.close){$("#sheet").close()}
  else if(t.dataset.sec){sec=t.dataset.sec;moreView()}
  else if(t.dataset.gw){gw=!gw;moreView()}
  else if(t.dataset.del){const [tb,id]=t.dataset.del.split(":");const key=tb==="workout_logs"?"workouts":tb==="meal_logs"?"meals":"measurements";guest[key]=guest[key].filter(x=>String(x.id)!==id);saveData();show()}
