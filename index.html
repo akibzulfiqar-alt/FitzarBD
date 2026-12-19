@@ -2,40 +2,59 @@
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FitzarBD</title>
-<meta name="theme-color" content="#1E8A0C"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F4D33"><link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1EC;--card:#fff;--ink:#14231B;--mut:#5B6B61;--line:#D5DCD3;--g:#1E8A0C;--g2:#E4F2DD;--gold:#E9A820;--red:#C0392B;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#101A14;--card:#17251D;--ink:#E6EFE8;--mut:#8FA396;--line:#27382D;--g:#5BC236;--g2:#1F3319;--gold:#F0B93A;--red:#E5675A}}
+:root{--bg:#F2F5F0;--paper:#fff;--ink:#12261D;--mut:#56685D;--line:#D8E0D6;--g:#0F4D33;--g2:#DDEBDD;--mus:#E3A81B;--red:#C8412B;--hero:#0F4D33;--hi:#F2F7EF;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1712;--paper:#12211A;--ink:#E8F0E9;--mut:#93A79A;--line:#223429;--g:#6FCF8F;--g2:#17291F;--mus:#F0B93A;--red:#EE7A66;--hero:#14442F}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
 main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:1.6rem;margin:.3em 0 .6em;font-weight:700}h2{font-size:1.05rem;margin:1.2em 0 .5em;font-weight:600}
-.logo{background:#fff;border-radius:14px;padding:12px;margin-bottom:12px}.logo img{display:block;max-width:100%;height:auto;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h1,.serif,.big b{font-family:"Noto Serif Bengali","Hind Siliguri",serif}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em;font-weight:800}
+h2{font-size:1.05rem;margin:1.6em 0 .3em;font-weight:600;color:var(--mut)}
+.logo{background:#fff;border-radius:6px;padding:12px;margin-bottom:12px}.logo img{display:block;max-width:100%;height:auto;margin:0 auto}
+.hero{background:var(--hero);color:var(--hi);border-radius:6px 28px 6px 28px;padding:20px 18px;margin-bottom:18px}
+.hero .hi{margin:0 0 12px;opacity:.85}
+.plate{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:128px;height:128px;flex:none}.ring svg{width:100%;height:100%}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}.ring .tr{stroke:rgba(255,255,255,.18)}.ring .fl{stroke:var(--mus);transition:stroke-dasharray .5s}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mid b{font-size:2.1rem;font-weight:800}.mid small{font-size:.75rem;opacity:.8}
+.side{flex:1;min-width:0}.side p{margin:0 0 4px}.side b{font-family:"Noto Serif Bengali",serif;font-size:1.4rem}.sm{font-size:.85rem;opacity:.8}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mus);border-radius:99px}
+.strip{display:flex;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:6px}
+.strip div{flex:1}.strip b{font-family:"Noto Serif Bengali",serif;font-size:1.6rem;display:block;line-height:1.2}.strip span,.mut{color:var(--mut)}
+.wk{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:8px}.wk div{flex:1;text-align:center;font-size:.75rem;color:var(--mut)}
+.wk i{display:block;background:var(--g);border-radius:3px 3px 0 0;min-height:3px;margin-bottom:3px}.wk .t{color:var(--ink);font-weight:600}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
 label{display:block;font-size:.9rem;color:var(--mut);margin:8px 0}
-input,select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.search{margin-bottom:12px}
-.btn{background:var(--g);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
+input,select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+.search{margin-bottom:6px}
+.btn{background:var(--g);color:var(--bg);border:0;border-radius:6px;padding:11px 18px;font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
 .btn.ghost{background:none;color:var(--g);border:1px solid var(--g)}
-.big{font-size:2.8rem;font-weight:700;line-height:1.1}.big small{font-size:1rem;font-weight:400;color:var(--mut)}
-.bar{height:14px;background:var(--g2);border-radius:99px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
 .row,.row3{display:flex;gap:10px}.row>*,.row3>*{flex:1}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--g2);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;cursor:pointer}
-.add{background:var(--g2);color:var(--g);border:1px solid var(--g);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}.li small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 13px;font:inherit;cursor:pointer}
+.chip.on{background:var(--g);border-color:var(--g);color:var(--bg)}.chip.next{border-color:var(--mus);border-width:2px}
+.add{background:none;color:var(--g);border:1.5px solid var(--g);border-radius:6px;padding:5px 12px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 .x{background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
-.mut,small.mut{color:var(--mut)}.err{color:var(--red)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;padding:14px 4px;font:inherit;color:var(--mut);cursor:pointer}
-nav .on{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--g)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-</style></head><body><div id="app"></div>
+.pr{background:var(--mus);color:#2a1d00;border-radius:4px;padding:0 6px;font-size:.78rem;font-weight:600;margin-left:6px}
+.tag{font-size:.9rem;color:var(--mut);margin:14px 0 0;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:9;max-width:90%}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:14px 2px;font:inherit;font-size:.84rem;color:var(--mut);cursor:pointer}
+nav .on{color:var(--ink);font-weight:600;box-shadow:inset 0 3px 0 var(--mus)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:.5em 0;color:var(--mut)}.card2{margin-bottom:14px}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"></div><div id="toast" hidden role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-/* ===== SETUP: Supabase > Project Settings > API theke duto ta paste korun ===== */
 const CFG={url:"https://wpxcxxgbcxcoxthnfbat.supabase.co",key:"sb_publishable_Ted3QRR1oDPNslJ3wWFj1w_dJIa9hDB"};
 const STORE="fitzarbd_guest_v1";
 const blankData=()=>({profile:null,meals:[],workouts:[],measurements:[]});
@@ -43,38 +62,37 @@ const loadData=()=>{try{return {...blankData(),...JSON.parse(localStorage.getIte
 let guest=loadData();
 const saveData=()=>localStorage.setItem(STORE,JSON.stringify(guest));
 const uid=()=>Date.now()+Math.floor(Math.random()*10000);
-const ADS=false; /* pore: true korle #ad slot dekhabe. Web e AdSense, Play Store app e AdMob boshaben */
 const PLAN={A:["Squat","Bench Press","Lat Pulldown","Plank"],B:["Leg Press","Overhead Press","Seated Row","Bicep Curl"],C:["Romanian Deadlift","Incline Dumbbell Press","Lat Pulldown","Triceps Pushdown"]};
+/* Banglish search: user "vat", "dim", "murgi" likhleo khabar paabe */
+const ALIAS={"Rice":"bhat vat bhaat","Roti":"ruti roti chapati","Porota":"porota parota paratha","Dal":"dal daal dhal masur","Boiled egg":"dim shiddho egg","Omelette":"dim vaji omelet egg","Chicken curry":"murgi chicken","Grilled chicken breast":"murgi grill chicken breast","Rui fish curry":"mach rui fish","Ilish":"ilish hilsa mach","Beef curry":"goru gorur mangsho beef","Khichuri":"khichuri khichri","Alu bhorta":"alu vorta bhorta aloo","Mixed vegetables":"sobji shobji torkari","Shak bhaji":"shak saag","Doi":"doi dahi yogurt","Milk":"dudh milk","Banana":"kola banana","Oats":"oats","Peanuts":"badam chinabadam peanut","Biryani":"biriyani biryani","Chola boot":"chola boot chickpea","Whey protein":"whey hui protein supplement"};
+const MT=[["b","নাস্তা"],["l","দুপুর"],["s","স্ন্যাক"],["d","রাত"]];
+const WD=["র","সো","ম","বু","বৃ","শু","শ"];
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const fmt=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const day=()=>fmt(new Date()),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return fmt(x)};
-let sb,prof,foods=[],exs=[],tab="today",sel=null,q="";
+const hr=new Date().getHours();
+let sb,prof,foods=[],exs=[],gyms=[],trs=[],gq="",gw=false,sec="guide",tab="today",sel=null,q="",mt=hr<11?"b":hr<16?"l":hr<19?"s":"d",tt;
 
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 async function boot(){
  try{
   sb=supabase.createClient(CFG.url,CFG.key);
-  const [f,x]=await Promise.all([
-   sb.from("foods").select("*").order("id"),
-   sb.from("exercises").select("*").order("id")
-  ]);
+  const [f,x]=await Promise.all([sb.from("foods").select("*").order("id"),sb.from("exercises").select("*").order("id")]);
   foods=f.data||[];exs=x.data||[];
+  const [g,t]=await Promise.all([sb.from("gyms").select("*").eq("verified",true),sb.from("trainers").select("*").eq("verified",true)]);gyms=g.data||[];trs=t.data||[];
  }catch(err){console.error("Reference data load failed",err)}
  start();
 }
-function start(){
- prof=guest.profile;
- if(!prof)return onboardView();
- show();
-}
+function start(){prof=guest.profile;if(!prof)return onboardView();show()}
 function onboardView(){
- app.innerHTML=`<main><div class=logo><img src=logo.png alt=FitzarBD></div><h1>আপনার তথ্য</h1><p class=mut>Guest Mode — আপনার তথ্য এই ডিভাইসের ব্রাউজারে সেভ থাকবে।</p><form id=of class=card>
+ app.innerHTML=`<main><div class=logo><img src=logo.png alt=FitzarBD></div><h1>আপনার তথ্য দিন</h1><p class=mut>ক্যালরি আর প্রোটিনের লক্ষ্য বানাতে এই তথ্য লাগবে। সব তথ্য শুধু এই ফোনের ব্রাউজারে থাকবে।</p><form id=of class=panel>
  <label>নাম<input name=name required></label>
  <div class=row><label>লিঙ্গ<select name=g><option value=m>পুরুষ<option value=f>নারী</select></label><label>বয়স<input name=age type=number min=14 max=80 required></label></div>
  <div class=row><label>উচ্চতা (সেমি)<input name=h type=number min=120 max=220 required></label><label>ওজন (কেজি)<input name=w type=number step=.1 min=30 max=250 required></label></div>
  <label>লক্ষ্য<select name=goal><option value=lose>ওজন কমানো<option value=gain>মাসল বানানো<option value=fit>ফিট থাকা</select></label>
- <p class=mut>ক্যালরি আর প্রোটিনের লক্ষ্য আনুমানিক হিসাব। শরীরে কোনো সমস্যা থাকলে ডাক্তারের পরামর্শ নিন।</p><button class=btn>শুরু করুন</button></form></main>`;
+ <p class=mut>লক্ষ্যগুলো আনুমানিক হিসাব। শরীরে কোনো সমস্যা থাকলে ডাক্তারের পরামর্শ নিন।</p><button class=btn>শুরু করুন</button></form></main>`;
  $("#of").onsubmit=e=>{e.preventDefault();const f=e.target,w=+f.w.value,h=+f.h.value,a=+f.age.value,goal=f.goal.value;
   const bmr=10*w+6.25*h-5*a+(f.g.value=="m"?5:-161),adj={lose:-400,gain:300,fit:0}[goal];
   guest.profile={name:f.name.value,gender:f.g.value,age:a,height_cm:h,weight_kg:w,goal,
@@ -82,73 +100,122 @@ function onboardView(){
   saveData();start()};
 }
 function shell(html){
- app.innerHTML=`<main>${html}${ADS?'<div id=ad class=card>বিজ্ঞাপন</div>':""}</main><nav>${[["today","আজ"],["work","ওয়ার্কআউট"],["food","খাবার"],["prog","অগ্রগতি"]].map(([k,l])=>`<button data-t=${k} class="${tab==k?"on":""}">${l}</button>`).join("")}</nav>`;
+ app.innerHTML=`<main>${html}</main><nav>${[["today","আজ"],["work","ওয়ার্কআউট"],["food","খাবার"],["prog","অগ্রগতি"],["more","আরও"]].map(([k,l])=>`<button data-t=${k} class="${tab==k?"on":""}">${l}</button>`).join("")}</nav>`;
 }
-const show=()=>({today:todayView,work:workView,food:foodView,prog:progView})[tab]();
-const bar=(v,t,c)=>`<div class=bar><i style="width:${Math.min(100,v/t*100)}%;background:${c}"></i></div>`;
-
+const show=()=>({today:todayView,work:workView,food:foodView,prog:progView,more:moreView})[tab]();
+const fd=id=>foods.find(x=>x.id==id);
+function stats(d){let kc=0,pr=0;guest.meals.filter(r=>r.day===d).forEach(r=>{const f=fd(r.food_id);if(f){kc+=r.qty*f.kcal;pr+=r.qty*f.protein}});return{kc,pr}}
+function streakOf(){
+ const days=new Set([...guest.meals,...guest.workouts].map(r=>r.day));let n=0,c=new Date();if(!days.has(day()))c.setDate(c.getDate()-1);
+ while(days.has(fmt(c))){n++;c.setDate(c.getDate()-1)}return n;
+}
 function todayView(){
- const d=day(),m=guest.meals.filter(r=>r.day===d),w=guest.workouts;
- let kc=0,pr=0;m.forEach(r=>{const f=foods.find(x=>x.id==r.food_id);if(f){kc+=r.qty*f.kcal;pr+=r.qty*f.protein}});
- const days=new Set(w.map(r=>r.day));let streak=0,c=new Date();if(!days.has(d))c.setDate(c.getDate()-1);
- while(days.has(fmt(c))){streak++;c.setDate(c.getDate()-1)}
- shell(`<h1>আজকের হিসাব</h1><p class=mut>${esc(prof.name)} · Guest Mode</p>
- <div class=card><div class=mut>প্রোটিন</div><div class=big>${bn(Math.round(pr))}<small> / ${bn(prof.protein_target)} গ্রাম</small></div>${bar(pr,prof.protein_target,"var(--g)")}</div>
- <div class=card><div class=mut>ক্যালরি</div><div class=big>${bn(Math.round(kc))}<small> / ${bn(prof.kcal_target)}</small></div>${bar(kc,prof.kcal_target,"var(--gold)")}</div>
- <div class=card><div class=mut>টানা ওয়ার্কআউট</div><div class=big>${bn(streak)}<small> দিন</small></div></div>
- <p class=mut>তথ্য এই ব্রাউজারেই সংরক্ষিত হচ্ছে। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে যাবে না।</p>
+ const d=day(),{kc,pr}=stats(d),left=Math.max(0,prof.protein_target-pr),C=339.3;
+ const wd=new Set(guest.workouts.map(r=>r.day)),next=["A","B","C"][wd.size%3],did=guest.workouts.some(r=>r.day===d);
+ const wk=[6,5,4,3,2,1,0].map(i=>{const s=ago(i),p=stats(s).pr,pc=Math.min(100,p/prof.protein_target*100);
+  return `<div class="${i==0?"t":""}"><i style="height:${pc*.5}px;${pc>=90?"background:var(--mus)":""}"></i>${WD[new Date(s+"T00:00").getDay()]}</div>`}).join("");
+ shell(`<section class=hero><p class=hi>${esc(prof.name)}, আজকের থালা</p><div class=plate>
+ <div class=ring><svg viewBox="0 0 128 128" aria-hidden=true><circle class=tr cx=64 cy=64 r=54 /><circle class=fl cx=64 cy=64 r=54 transform="rotate(-90 64 64)" style="stroke-dasharray:${Math.min(1,pr/prof.protein_target)*C} ${C}"/></svg><div class=mid><b>${bn(Math.round(pr))}</b><small>গ্রাম প্রোটিন</small></div></div>
+ <div class=side><p>${left>0?`আর <b>${bn(Math.round(left))}</b> গ্রাম বাকি`:"আজকের প্রোটিন লক্ষ্য পূরণ হয়েছে"}</p><p class=sm>লক্ষ্য ${bn(prof.protein_target)} গ্রাম</p>
+ <div class=bar><i style="width:${Math.min(100,kc/prof.kcal_target*100)}%"></i></div><p class=sm>${bn(Math.round(kc))} / ${bn(prof.kcal_target)} ক্যালরি</p></div></div></section>
+ <div class=strip><div><b>${bn(streakOf())}</b><span>দিন টানা লগ</span></div><div><b>${bn(wd.size)}</b><span>দিন ওয়ার্কআউট</span></div></div>
+ <h2>গত ৭ দিনের প্রোটিন</h2><div class=wk>${wk}</div>
+ <h2>আজকের ওয়ার্কআউট</h2><div class=panel>${did?"আজকের ওয়ার্কআউট লগ হয়েছে। ভালো কাজ।":`পরের প্ল্যান: <b>দিন ${next}</b><br><span class=mut>${PLAN[next].map(n=>esc(exs.find(x=>x.name_en==n)?.name_bn||n)).join(", ")}</span><br><button class=btn data-t=work>ওয়ার্কআউট শুরু করুন</button>`}</div>
+ <h2>ডেটা</h2><p class=mut>সব তথ্য এই ব্রাউজারে আছে। ব্রাউজার ক্লিয়ার করলে বা ফোন বদলালে হারিয়ে যাবে, তাই মাঝে মাঝে ব্যাকআপ রাখুন।</p>
+ <div class=row><button class="btn ghost" id=bk>ব্যাকআপ নিন</button><label class="btn ghost" style="text-align:center;margin:10px 0 0">ব্যাকআপ ফেরত আনুন<input id=imp type=file accept=.json hidden></label></div>
  <button class="btn ghost" id=reset>প্রোফাইল রিসেট</button>`);
- $("#reset").onclick=()=>{if(confirm("সব Guest Mode তথ্য মুছে নতুন করে শুরু করবেন?")){guest=blankData();saveData();start()}};
+ $("#bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(guest)],{type:"application/json"}));a.download="fitzarbd-backup-"+day()+".json";a.click();toast("ব্যাকআপ ফাইল নামানো হয়েছে")};
+ $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!j.profile)throw 0;guest={...blankData(),...j};saveData();toast("ব্যাকআপ ফেরত এসেছে");start()}catch{toast("ফাইলটি ঠিক নয়। FitzarBD এর ব্যাকআপ ফাইল দিন")}})};
+ $("#reset").onclick=()=>{if(confirm("সব তথ্য মুছে নতুন করে শুরু করবেন?")){guest=blankData();saveData();start()}};
 }
+function bestOf(id,before){return Math.max(0,...guest.workouts.filter(x=>x.exercise_id==id&&x.id!==before).map(x=>x.weight_kg))}
 function workView(){
- const logs=guest.workouts.filter(r=>r.day===day()).map(r=>({...r,exercises:exs.find(x=>x.id==r.exercise_id)||{name_bn:"অজানা ব্যায়াম"}}));
- shell(`<h1>ওয়ার্কআউট</h1>
- <div class=card><div class=mut>শুরুর প্ল্যান: সপ্তাহে ৩ দিন (দিন A, B, C), মাঝে একদিন বিশ্রাম। ব্যায়াম ছুঁয়ে নিচের ফর্মে বসান।</div>
- ${Object.entries(PLAN).map(([k,v])=>`<h2>দিন ${k}</h2><div class=chips>${v.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class=chip data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div>`).join("")}</div>
- <form id=wf class=card><label>ব্যায়াম<select name=ex>${exs.map(x=>`<option value=${x.id} ${sel==x.id?"selected":""}>${esc(x.name_bn)}</option>`).join("")}</select></label>
- <p id=last class=mut></p><div class=row3><label>সেট<input name=s type=number min=1 value=3></label><label>রেপ<input name=r type=number min=1 value=10></label><label>ওজন (কেজি)<input name=k type=number step=.5 min=0 value=0></label></div>
+ const wd=new Set(guest.workouts.map(r=>r.day)),next=["A","B","C"][wd.size%3];
+ const logs=guest.workouts.filter(r=>r.day===day()).map(r=>({...r,e:exs.find(x=>x.id==r.exercise_id)||{name_bn:"অজানা ব্যায়াম"}}));
+ shell(`<h1>ওয়ার্কআউট</h1><p class=mut>সপ্তাহে ৩ দিন (দিন A, B, C), মাঝে বিশ্রাম। ব্যায়াম ছুঁয়ে নিচের ফর্মে বসান। হলুদ দাগ দেওয়া দিনটি আপনার পরের প্ল্যান।</p>
+ ${Object.entries(PLAN).map(([k,v])=>`<p class=tag>দিন ${k}</p><div class=chips>${v.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class="chip ${k==next?"next":""}" data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div>`).join("")}
+ <form id=wf class=panel style="margin-top:16px"><label>ব্যায়াম<select name=ex>${exs.map(x=>`<option value=${x.id} ${sel==x.id?"selected":""}>${esc(x.name_bn)}</option>`).join("")}</select></label>
+ <p id=last class=mut></p><p id=tip class=mut></p><div class=row3><label>সেট<input name=s type=number min=1 value=3></label><label>রেপ<input name=r type=number min=1 value=10></label><label>ওজন (কেজি)<input name=k type=number step=.5 min=0 value=0></label></div>
  <button class=btn>সেভ করুন</button></form>
- <h2>আজকের লগ</h2>${logs.length?logs.map(l=>`<div class="card item"><span>${esc(l.exercises.name_bn)}<br><small class=mut>${bn(l.sets)} সেট × ${bn(l.reps)} রেপ, ${bn(l.weight_kg)} কেজি</small></span><button class=x data-del=workout_logs:${l.id}>মুছুন</button></div>`).join(""):"<p class=mut>আজ এখনো কিছু লগ হয়নি। উপর থেকে একটা ব্যায়াম বেছে শুরু করুন।</p>"}`);
+ <h2>আজকের লগ</h2>${logs.length?logs.map(l=>`<div class=li><span>${esc(l.e.name_bn)}${l.pr?'<span class=pr>নতুন রেকর্ড</span>':""}<br><small>${bn(l.sets)} সেট × ${bn(l.reps)} রেপ, ${bn(l.weight_kg)} কেজি</small></span><button class=x data-del=workout_logs:${l.id}>মুছুন</button></div>`).join(""):"<p class=mut>আজ এখনো কিছু লগ হয়নি। উপর থেকে একটা ব্যায়াম বেছে শুরু করুন।</p>"}`);
  const f=$("#wf");f.ex.onchange=hint;hint();
- f.onsubmit=e=>{e.preventDefault();sel=f.ex.value;guest.workouts.push({id:uid(),exercise_id:+f.ex.value,sets:+f.s.value,reps:+f.r.value,weight_kg:+f.k.value,day:day()});saveData();workView()};
+ f.onsubmit=e=>{e.preventDefault();sel=f.ex.value;const id=+f.ex.value,k=+f.k.value,old=bestOf(id),isPr=k>0&&old>0&&k>old;
+  guest.workouts.push({id:uid(),exercise_id:id,sets:+f.s.value,reps:+f.r.value,weight_kg:k,day:day(),pr:isPr});saveData();workView();toast(isPr?"নতুন রেকর্ড! "+bn(k)+" কেজি":"ওয়ার্কআউট সেভ হয়েছে")};
 }
 function hint(){
- const id=$("#wf").ex.value,data=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0];
- $("#last").textContent=data?`আগেরবার (${bn(data.day)}): ${bn(data.sets)}×${bn(data.reps)}, ${bn(data.weight_kg)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
+ const id=$("#wf").ex.value,ex=exs.find(x=>x.id==id),d=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0],b=bestOf(id);
+ $("#last").textContent=d?`আগেরবার (${bn(d.day)}): ${bn(d.sets)}×${bn(d.reps)}, ${bn(d.weight_kg)} কেজি। সেরা: ${bn(b)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
+ $("#tip").innerHTML=(TIPS[ex?.name_en]?esc(TIPS[ex.name_en]):"")+(ex?.video_url?` <a href="${esc(ex.video_url)}" target=_blank rel=noopener>ভিডিও দেখুন</a>`:"");
 }
 function foodView(){
- const m=guest.meals.filter(r=>r.day===day()).map(r=>({...r,foods:foods.find(f=>f.id==r.food_id)||{name_bn:"অজানা খাবার",serving:"",kcal:0,protein:0}}));
- let kc=0,pr=0;m.forEach(r=>{kc+=r.qty*r.foods.kcal;pr+=r.qty*r.foods.protein});
- shell(`<h1>খাবার</h1><div class=card><b>${bn(Math.round(pr))}</b> গ্রাম প্রোটিন, <b>${bn(Math.round(kc))}</b> ক্যালরি আজ পর্যন্ত</div>
- <input id=fq class=search placeholder="খাবার খুঁজুন: ভাত, ডাল, ডিম" value="${esc(q)}"><div id=fl></div>
- <h2>আজ যা খেয়েছেন</h2>${m.length?m.map(r=>`<div class="card item"><span>${esc(r.foods.name_bn)}${r.qty!=1?" × "+bn(r.qty):""}<br><small class=mut>${esc(r.foods.serving)}</small></span><button class=x data-del=meal_logs:${r.id}>মুছুন</button></div>`).join(""):"<p class=mut>এখনো কিছু যোগ করেননি। উপরে খুঁজে যোগ করুন।</p>"}`);
+ const m=guest.meals.filter(r=>r.day===day()),{kc,pr}=stats(day());
+ const grp=MT.map(([k,l])=>{const rs=m.filter(r=>(r.mt||"s")===k);if(!rs.length)return"";
+  return `<p class=tag>${l}</p>`+rs.map(r=>{const f=fd(r.food_id)||{name_bn:"অজানা খাবার",serving:""};
+   return `<div class=li><span>${esc(f.name_bn)}<br><small>${esc(f.serving)}</small></span><span class=q><button data-q=${r.id}:-.5 aria-label=কমান>−</button><b>${bn(r.qty)}</b><button data-q=${r.id}:.5 aria-label=বাড়ান>+</button></span></div>`}).join("")}).join("");
+ shell(`<h1>খাবার</h1><p><b>${bn(Math.round(pr))}</b> গ্রাম প্রোটিন, <b>${bn(Math.round(kc))}</b> ক্যালরি আজ পর্যন্ত</p>
+ <p class=tag style="margin-top:0">কোন বেলার খাবার?</p><div class=chips>${MT.map(([k,l])=>`<button class="chip ${mt==k?"on":""}" data-mt=${k}>${l}</button>`).join("")}</div>
+ <input id=fq class=search placeholder="খাবার খুঁজুন: ভাত, ডাল, ডিম, vat, murgi" value="${esc(q)}"><div id=fl></div>
+ <h2>আজ যা খেয়েছেন</h2>${grp||"<p class=mut>এখনো কিছু যোগ করেননি। উপরে খুঁজে যোগ করুন।</p>"}`);
  foodList();
 }
 function foodList(){
- const s=q.trim().toLowerCase(),r=foods.filter(f=>!s||f.name_bn.includes(s)||f.name_en.toLowerCase().includes(s)).slice(0,8);
- $("#fl").innerHTML=r.map(f=>`<div class="card item"><span>${esc(f.name_bn)} <small class=mut>${esc(f.serving)}</small><br><small class=mut>${bn(f.kcal)} ক্যালরি, ${bn(f.protein)} গ্রাম প্রোটিন</small></span><button class=add data-food=${f.id}>যোগ করুন</button></div>`).join("")||"<p class=mut>এই নামে খাবার পাওয়া যায়নি।</p>";
+ const s=q.trim().toLowerCase(),r=foods.filter(f=>!s||(f.name_bn+" "+f.name_en+" "+(ALIAS[f.name_en]||"")+" "+(f.alias||"")).toLowerCase().includes(s)).slice(0,10);
+ $("#fl").innerHTML=r.map(f=>`<div class=li><span>${esc(f.name_bn)} <small>${esc(f.serving)}</small><br><small>${bn(f.kcal)} ক্যালরি, ${bn(f.protein)} গ্রাম প্রোটিন</small></span><button class=add data-food=${f.id}>যোগ করুন</button></div>`).join("")||"<p class=mut>এই নামে খাবার পাওয়া যায়নি। অন্য বানানে খুঁজুন।</p>";
 }
 function progView(){
- const ms=[...guest.measurements].sort((a,b)=>a.day.localeCompare(b.day));
- const v=ms.filter(x=>x.weight_kg).map(x=>+x.weight_kg);
+ const ms=[...guest.measurements].sort((a,b)=>a.day.localeCompare(b.day)).filter(x=>x.weight_kg);
  let g="<p class=mut>দুই দিন মাপ নিলে ওজনের গ্রাফ দেখা যাবে।</p>";
- if(v.length>1){const lo=Math.min(...v),sp=Math.max(...v)-lo||1;
-  g=`<div class=card><div class=mut>ওজন: ${bn(v[0])} থেকে ${bn(v.at(-1))} কেজি</div><svg viewBox="-4 0 308 80" role=img aria-label="ওজনের গ্রাফ"><polyline fill=none stroke="var(--g)" stroke-width=3 stroke-linejoin=round points="${v.map((y,i)=>`${i*300/(v.length-1)},${72-(y-lo)/sp*64}`).join(" ")}"/></svg></div>`}
- shell(`<h1>অগ্রগতি</h1><form id=mf class=card><div class=row><label>ওজন (কেজি)<input name=w type=number step=.1 required></label><label>কোমর (ইঞ্চি)<input name=wa type=number step=.1></label></div><button class=btn>আজকের মাপ সেভ করুন</button></form>${g}
- <h2>ইতিহাস</h2>${[...ms].reverse().map(x=>`<div class="card item"><span>${bn(x.day)}<br><small class=mut>${bn(x.weight_kg??"-")} কেজি${x.waist_in?`, কোমর ${bn(x.waist_in)} ইঞ্চি`:""}</small></span><button class=x data-del=measurements:${x.id}>মুছুন</button></div>`).join("")||"<p class=mut>এখনো কোনো মাপ নেই।</p>"}`);
- $("#mf").onsubmit=e=>{e.preventDefault();const f=e.target,existing=guest.measurements.find(x=>x.day===day());
-  if(existing){existing.weight_kg=+f.w.value;existing.waist_in=f.wa.value?+f.wa.value:null}
+ if(ms.length>1){const v=ms.map(x=>+x.weight_kg),lo=Math.min(...v),sp=Math.max(...v)-lo||1,n=ms.length-1,P=v.map((y,i)=>[i*290/n+5,66-(y-lo)/sp*54]);
+  g=`<div class=panel><div class=mut>ওজন: ${bn(v[0])} থেকে ${bn(v.at(-1))} কেজি (${v.at(-1)-v[0]>0?"+":""}${bn((v.at(-1)-v[0]).toFixed(1))})</div><svg viewBox="0 0 300 90" role=img aria-label="ওজনের গ্রাফ" style="width:100%"><polyline fill=none stroke="var(--g)" stroke-width=3 stroke-linejoin=round points="${P.map(p=>p.join(",")).join(" ")}"/>${P.map(p=>`<circle cx=${p[0]} cy=${p[1]} r=3.5 fill="var(--mus)"/>`).join("")}<text x=5 y=86 font-size=10 fill="var(--mut)">${bn(ms[0].day.slice(5))}</text><text x=295 y=86 font-size=10 text-anchor=end fill="var(--mut)">${bn(ms.at(-1).day.slice(5))}</text></svg></div>`}
+ const best=exs.map(x=>({x,b:bestOf(x.id)})).filter(o=>o.b>0).sort((a,b)=>b.b-a.b).slice(0,5);
+ shell(`<h1>অগ্রগতি</h1><form id=mf class=panel><div class=row><label>ওজন (কেজি)<input name=w type=number step=.1 required></label><label>কোমর (ইঞ্চি)<input name=wa type=number step=.1></label></div><button class=btn>আজকের মাপ সেভ করুন</button></form>${g}
+ ${best.length?`<h2>আপনার সেরা লিফট</h2>${best.map(o=>`<div class=li><span>${esc(o.x.name_bn)}</span><b>${bn(o.b)} কেজি</b></div>`).join("")}`:""}
+ <h2>মাপের ইতিহাস</h2>${[...guest.measurements].sort((a,b)=>b.day.localeCompare(a.day)).map(x=>`<div class=li><span>${bn(x.day)}<br><small>${bn(x.weight_kg??"-")} কেজি${x.waist_in?`, কোমর ${bn(x.waist_in)} ইঞ্চি`:""}</small></span><button class=x data-del=measurements:${x.id}>মুছুন</button></div>`).join("")||"<p class=mut>এখনো কোনো মাপ নেই। উপরের ফর্মে আজকের ওজন লিখুন।</p>"}`);
+ $("#mf").onsubmit=e=>{e.preventDefault();const f=e.target,ex=guest.measurements.find(x=>x.day===day());
+  if(ex){ex.weight_kg=+f.w.value;ex.waist_in=f.wa.value?+f.wa.value:null}
   else guest.measurements.push({id:uid(),day:day(),weight_kg:+f.w.value,waist_in:f.wa.value?+f.wa.value:null});
-  saveData();progView()};
+  saveData();progView();toast("মাপ সেভ হয়েছে")};
+}
+const TIPS={"Squat":"পা কাঁধ-সমান ফাঁকে, পিঠ সোজা, হাঁটু পায়ের আঙুলের দিকে রাখুন। প্রথমে শরীরের ওজনে অভ্যাস করুন।","Leg Press":"পিঠ সিটে লাগিয়ে রাখুন, হাঁটু পুরো সোজা করে লক করবেন না। হালকা ওজনে শুরু করুন।","Romanian Deadlift":"হাঁটু সামান্য ভাঁজ, পিঠ সোজা, কোমর থেকে ঝুঁকুন। বার শরীরের কাছ দিয়ে নামান।","Bench Press":"কাঁধ পেছনে আর নিচে রাখুন, পা মাটিতে। প্রথম দিকে সঙ্গে একজন স্পটার রাখুন।","Incline Dumbbell Press":"ডাম্বেল ধীরে নামান, কনুই শরীরের থেকে একটু বাইরে। কাঁধ কানের দিকে তুলবেন না।","Push-up":"শরীর মাথা থেকে গোড়ালি সোজা রাখুন। কঠিন হলে হাঁটু মাটিতে রেখে শুরু করুন।","Overhead Press":"পেট শক্ত রাখুন, কোমর পেছনে বাঁকাবেন না। মাথার ওপর হাত সোজা করুন।","Lateral Raise":"হালকা ডাম্বেল নিন। কাঁধের উচ্চতা পর্যন্ত তুলুন, ঝাঁকুনি দেবেন না।","Lat Pulldown":"বার বুকের দিকে টানুন, কাঁধ কানের দিকে তুলবেন না। শরীর বেশি পেছনে হেলাবেন না।","Seated Row":"পিঠ সোজা, টানার সময় কাঁধের ব্লেড একসঙ্গে চাপুন। ধীরে ফেরত যান।","Bicep Curl":"কনুই শরীরের পাশে স্থির রাখুন। ওজন দোলাবেন না।","Triceps Pushdown":"কনুই পাশে আটকে রাখুন, শুধু নিচের হাত নড়বে। শেষে পুরো সোজা করুন।","Plank":"মাথা থেকে গোড়ালি এক লাইনে, কোমর ঝুলবে না। ২০ সেকেন্ড দিয়ে শুরু করুন।","Crunch":"ঘাড় টানবেন না, পেটের পেশি দিয়ে কাঁধ তুলুন। ধীরে নামুন।"};
+function gymList(){
+ const s=gq.trim().toLowerCase(),r=gyms.filter(g=>(!gw||g.has_women_slot)&&(!s||((g.name||"")+" "+(g.area||"")+" "+(g.city||"")).toLowerCase().includes(s)));
+ $("#gl").innerHTML=r.map(g=>`<div class=li><span><b>${esc(g.name)}</b><br><small>${esc(g.area)}${g.city?", "+esc(g.city):""}</small>${g.fee_monthly?`<br><small>মাসিক ${bn(g.fee_monthly)} টাকা</small>`:""}${g.has_women_slot?`<br><small>মহিলাদের আলাদা সময় আছে${g.women_slot_note?": "+esc(g.women_slot_note):""}</small>`:""}${g.facilities?`<br><small>${esc(g.facilities)}</small>`:""}</span>${g.phone?`<a class=add href="tel:${esc(g.phone)}">কল করুন</a>`:""}</div>`).join("")||`<p class=mut>${gyms.length?"এই ফিল্টারে কোনো জিম নেই।":"জিমের তালিকা এখনো তৈরি হচ্ছে। শীঘ্রই এখানে ফি, সুবিধা আর মহিলাদের সময়সহ জিম দেখতে পারবেন।"}</p>`;
+}
+function moreView(){
+ const w7=[0,1,2,3,4,5,6].map(ago),wd=new Set(guest.workouts.filter(r=>w7.includes(r.day)).map(r=>r.day)).size,hit=w7.filter(d=>stats(d).pr>=prof.protein_target*.9).length;
+ const ms=guest.measurements.filter(x=>x.weight_kg).sort((a,b)=>a.day.localeCompare(b.day)),dw=ms.length>1?ms.at(-1).weight_kg-ms.at(-2).weight_kg:null;
+ const body={
+ guide:`<div class=panel><b>এই সপ্তাহের চেক-ইন</b><p style="margin:.4em 0">ওয়ার্কআউট করেছেন <b>${bn(wd)}</b> দিন (লক্ষ্য ৩ দিন)। প্রোটিন লক্ষ্যের কাছাকাছি ছিল <b>${bn(hit)}</b> দিন।${dw!=null?` শেষ দুই মাপের মধ্যে ওজন ${dw>0?"বেড়েছে":dw<0?"কমেছে":"একই আছে"} ${dw?bn(Math.abs(dw).toFixed(1))+" কেজি":""}।`:""}</p><p class=mut style="margin:0">${wd>=3?"লক্ষ্য পূরণ হয়েছে। সামনের সপ্তাহে একটু ওজন বাড়িয়ে দেখুন।":`লক্ষ্যে পৌঁছাতে আর ${bn(3-wd)} দিন বাকি। হালকা ওজনে হলেও যান।`}</p></div>
+ <details open><summary>প্রথম সপ্তাহে কী করবেন</summary><p>দিন A, B, C ঘুরিয়ে সপ্তাহে ৩ দিন করুন। প্রতিটি ব্যায়ামে ৩ সেট, ১০ রেপ। ওজন এত হালকা রাখুন যেন শেষ রেপও সহজে হয়।</p></details>
+ <details><summary>আগে ফর্ম, পরে ওজন</summary><p>ভুল ভঙ্গিতে বেশি ওজন তুললে চোট লাগে। ওয়ার্কআউট ট্যাবে প্রতিটি ব্যায়ামের নিচে ছোট টিপ আছে। বুঝতে না পারলে ট্রেইনারকে একবার দেখিয়ে নিন।</p></details>
+ <details><summary>ওজন কখন বাড়াবেন</summary><p>সব সেটে সব রেপ সহজে হলে পরের সেশনে সামান্য ওজন বাড়ান। অ্যাপ আগেরবারের ওজন দেখিয়ে দেবে।</p></details>
+ <details><summary>বিশ্রাম আর ঘুম</summary><p>মাঝের দিনে বিশ্রাম নিন। পেশি বাড়ে বিশ্রামের সময়, তাই ঘুম আর প্রোটিন দুটোই জরুরি।</p></details>
+ <details><summary>৩ মাস আগে ছাড়বেন না</summary><p>প্রথম ২-৩ মাস সবচেয়ে কঠিন। মাপ আর লিফট লগ রাখলে ছোট উন্নতিও চোখে পড়ে, তাতে মন টেকে।</p></details>
+ <p class=mut>এটি সাধারণ নির্দেশিকা। শরীরে সমস্যা থাকলে শুরুর আগে ডাক্তারের পরামর্শ নিন।</p>`,
+ sup:`<p class=mut>নকল বা মেয়াদোত্তীর্ণ সাপ্লিমেন্ট এড়াতে কেনার সময় এই ধাপগুলো দেখুন।</p>
+ <details open><summary>কোথায় থেকে কিনবেন</summary><p>ব্র্যান্ডের অনুমোদিত ডিস্ট্রিবিউটর বা পরিচিত দোকান থেকে কিনুন। ব্র্যান্ডের অফিশিয়াল ওয়েবসাইটে আমদানিকারকের নাম থাকলে তা মিলিয়ে নিন।</p></details>
+ <details><summary>প্যাকেট দেখে কী মেলাবেন</summary><p>সিল অক্ষত আছে কিনা দেখুন। কৌটার গায়ের আর বাইরের বাক্সের ব্যাচ নম্বর ও মেয়াদ একই কিনা মেলান। ছাপা ঝাপসা বা বানান ভুল থাকলে সন্দেহ করুন।</p></details>
+ <details><summary>QR বা স্ক্র্যাচ কোড</summary><p>যে ব্র্যান্ডে এই সুবিধা আছে, কোড ব্র্যান্ডের অফিশিয়াল সাইটে বা অ্যাপে যাচাই করুন। সব ব্র্যান্ডে এটি নেই।</p></details>
+ <details><summary>দাম খুব কম হলে</summary><p>বাজারদরের চেয়ে অনেক কম দাম হলে নকল হওয়ার ঝুঁকি বেশি।</p></details>
+ <details><summary>সন্দেহ হলে</summary><p>ব্যবহার বন্ধ করুন, প্যাকেটের ছবি রাখুন। খাদ্য নিরাপত্তা বিষয়ে বাংলাদেশ খাদ্য নিরাপত্তা কর্তৃপক্ষ (BFSA) এ অভিযোগ করা যায়।</p></details>
+ <p class=mut>যাচাইকৃত বিক্রেতার তালিকা পরে আসছে। কোনো সাপ্লিমেন্ট শুরুর আগে ডাক্তার বা পুষ্টিবিদের সঙ্গে কথা বলুন।</p>`,
+ gym:`<input id=gq class=search placeholder="জিম বা এলাকা খুঁজুন" value="${esc(gq)}"><div class=chips><button class="chip ${gw?"on":""}" data-gw=1>মহিলাদের সময় আছে</button></div><div id=gl></div>`,
+ tr:trs.length?trs.map(t=>`<div class=li><span><b>${esc(t.name)}</b><br><small>${esc(t.specialty)}${t.city?", "+esc(t.city):""}</small>${t.price_monthly?`<br><small>মাসিক ${bn(t.price_monthly)} টাকা</small>`:""}${t.bio?`<br><small>${esc(t.bio)}</small>`:""}</span>${t.contact?`<small>${esc(t.contact)}</small>`:""}</div>`).join(""):"<p class=mut>ট্রেইনারের তালিকা এখনো তৈরি হচ্ছে। শীঘ্রই এখানে ট্রেইনারের প্রোফাইল, ফি আর যোগাযোগ দেখতে পারবেন।</p>"}[sec];
+ shell(`<h1>আরও</h1><div class=chips>${[["guide","শুরুর গাইড"],["sup","সাপ্লিমেন্ট"],["gym","জিম খুঁজুন"],["tr","ট্রেইনার"]].map(([k,l])=>`<button class="chip ${sec==k?"on":""}" data-sec=${k}>${l}</button>`).join("")}</div><div style="margin-top:12px">${body}</div>`);
+ if(sec=="gym")gymList();
 }
 app.onclick=e=>{
- const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del]");if(!t)return;
- if(t.dataset.t){tab=t.dataset.t;show()}
+ const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del],[data-q],[data-mt],[data-sec],[data-gw]");if(!t)return;
+ if(t.dataset.t){tab=t.dataset.t;show();scrollTo(0,0)}
  else if(t.dataset.ex){const s=$("#wf").ex;s.value=t.dataset.ex;sel=s.value;hint();$("#wf").scrollIntoView({behavior:"smooth"})}
- else if(t.dataset.food){guest.meals.push({id:uid(),food_id:+t.dataset.food,qty:1,day:day()});saveData();foodView()}
+ else if(t.dataset.food){guest.meals.push({id:uid(),food_id:+t.dataset.food,qty:1,day:day(),mt});saveData();foodView();toast("যোগ হয়েছে")}
+ else if(t.dataset.mt){mt=t.dataset.mt;foodView()}
+ else if(t.dataset.q){const [id,dl]=t.dataset.q.split(":"),r=guest.meals.find(x=>String(x.id)===id);if(r){r.qty+=+dl;if(r.qty<=0)guest.meals=guest.meals.filter(x=>x!==r);saveData();foodView()}}
+ else if(t.dataset.sec){sec=t.dataset.sec;moreView()}
+ else if(t.dataset.gw){gw=!gw;moreView()}
  else if(t.dataset.del){const [tb,id]=t.dataset.del.split(":");const key=tb==="workout_logs"?"workouts":tb==="meal_logs"?"meals":"measurements";guest[key]=guest[key].filter(x=>String(x.id)!==id);saveData();show()}
 };
-app.oninput=e=>{if(e.target.id=="fq"){q=e.target.value;foodList()}};
+app.oninput=e=>{if(e.target.id=="fq"){q=e.target.value;foodList()}if(e.target.id=="gq"){gq=e.target.value;gymList()}};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 boot();
 </script></body></html>
