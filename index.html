@@ -111,7 +111,7 @@ function streakOf(){
 }
 function todayView(){
  const d=day(),{kc,pr}=stats(d),left=Math.max(0,prof.protein_target-pr),C=339.3;
- const wd=new Set(guest.workouts.map(r=>r.day)),next=["A","B","C"][wd.size%3],did=guest.workouts.some(r=>r.day===d);
+ const wd=new Set(guest.workouts.map(r=>r.day)),next=guest.plan?"ABCD"[nextDay(guest.plan)]:["A","B","C"][wd.size%3],did=guest.workouts.some(r=>r.day===d);
  const wk=[6,5,4,3,2,1,0].map(i=>{const s=ago(i),p=stats(s).pr,pc=Math.min(100,p/prof.protein_target*100);
   return `<div class="${i==0?"t":""}"><i style="height:${pc*.5}px;${pc>=90?"background:var(--mus)":""}"></i>${WD[new Date(s+"T00:00").getDay()]}</div>`}).join("");
  shell(`<section class=hero><p class=hi>${esc(prof.name)}, আজকের থালা</p><div class=plate>
@@ -120,7 +120,7 @@ function todayView(){
  <div class=bar><i style="width:${Math.min(100,kc/prof.kcal_target*100)}%"></i></div><p class=sm>${bn(Math.round(kc))} / ${bn(prof.kcal_target)} ক্যালরি</p></div></div></section>
  <div class=strip><div><b>${bn(streakOf())}</b><span>দিন টানা লগ</span></div><div><b>${bn(wd.size)}</b><span>দিন ওয়ার্কআউট</span></div></div>
  <h2>গত ৭ দিনের প্রোটিন</h2><div class=wk>${wk}</div>
- <h2>আজকের ওয়ার্কআউট</h2><div class=panel>${did?"আজকের ওয়ার্কআউট লগ হয়েছে। ভালো কাজ।":`পরের প্ল্যান: <b>দিন ${next}</b><br><span class=mut>${PLAN[next].map(n=>esc(exs.find(x=>x.name_en==n)?.name_bn||n)).join(", ")}</span><br><button class=btn data-t=work>ওয়ার্কআউট শুরু করুন</button>`}</div>
+ <h2>আজকের ওয়ার্কআউট</h2><div class=panel>${did?"আজকের ওয়ার্কআউট লগ হয়েছে। ভালো কাজ।":`পরের প্ল্যান: <b>দিন ${next}</b><br><span class=mut>${(guest.plan?PG[guest.plan.pl][guest.plan.dy][nextDay(guest.plan)]:PLAN[next]).map(n=>esc(exs.find(x=>x.name_en==n)?.name_bn||n)).join(", ")}</span><br><button class=btn data-t=work>ওয়ার্কআউট শুরু করুন</button>`}</div>
  <h2>ডেটা</h2><p class=mut>সব তথ্য এই ব্রাউজারে আছে। ব্রাউজার ক্লিয়ার করলে বা ফোন বদলালে হারিয়ে যাবে, তাই মাঝে মাঝে ব্যাকআপ রাখুন।</p>
  <div class=row><button class="btn ghost" id=bk>ব্যাকআপ নিন</button><label class="btn ghost" style="text-align:center;margin:10px 0 0">ব্যাকআপ ফেরত আনুন<input id=imp type=file accept=.json hidden></label></div>
  <button class="btn ghost" id=reset>প্রোফাইল রিসেট</button>`);
@@ -132,19 +132,19 @@ function bestOf(id,before){return Math.max(0,...guest.workouts.filter(x=>x.exerc
 function workView(){
  const wd=new Set(guest.workouts.map(r=>r.day)),next=["A","B","C"][wd.size%3];
  const logs=guest.workouts.filter(r=>r.day===day()).map(r=>({...r,e:exs.find(x=>x.id==r.exercise_id)||{name_bn:"অজানা ব্যায়াম"}}));
- shell(`<h1>ওয়ার্কআউট</h1><p class=mut>সপ্তাহে ৩ দিন (দিন A, B, C), মাঝে বিশ্রাম। ব্যায়াম ছুঁয়ে নিচের ফর্মে বসান। হলুদ দাগ দেওয়া দিনটি আপনার পরের প্ল্যান।</p>
- ${Object.entries(PLAN).map(([k,v])=>`<p class=tag>দিন ${k}</p><div class=chips>${v.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class="chip ${k==next?"next":""}" data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div>`).join("")}
+ shell(`<h1>ওয়ার্কআউট</h1>${todayPlan()}${guest.plan?"":`<p class=mut>সপ্তাহে ৩ দিন (দিন A, B, C), মাঝে বিশ্রাম। ব্যায়াম ছুঁয়ে নিচের ফর্মে বসান। হলুদ দাগ দেওয়া দিনটি আপনার পরের প্ল্যান।</p>
+ ${Object.entries(PLAN).map(([k,v])=>`<p class=tag>দিন ${k}</p><div class=chips>${v.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class="chip ${k==next?"next":""}" data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div>`).join("")}`}
  <form id=wf class=panel style="margin-top:16px"><label>ব্যায়াম<select name=ex>${exs.map(x=>`<option value=${x.id} ${sel==x.id?"selected":""}>${esc(x.name_bn)}</option>`).join("")}</select></label>
  <p id=last class=mut></p><p id=tip class=mut></p><div class=row3><label>সেট<input name=s type=number min=1 value=3></label><label>রেপ<input name=r type=number min=1 value=10></label><label>ওজন (কেজি)<input name=k type=number step=.5 min=0 value=0></label></div>
  <button class=btn>সেভ করুন</button></form>
  <h2>আজকের লগ</h2>${logs.length?logs.map(l=>`<div class=li><span>${esc(l.e.name_bn)}${l.pr?'<span class=pr>নতুন রেকর্ড</span>':""}<br><small>${bn(l.sets)} সেট × ${bn(l.reps)} রেপ, ${bn(l.weight_kg)} কেজি</small></span><button class=x data-del=workout_logs:${l.id}>মুছুন</button></div>`).join(""):"<p class=mut>আজ এখনো কিছু লগ হয়নি। উপর থেকে একটা ব্যায়াম বেছে শুরু করুন।</p>"}`);
- const f=$("#wf");f.ex.onchange=hint;hint();
+ const f=$("#wf");f.ex.onchange=hint;hint();if(guest.plan){f.s.value=planSets(guest.plan);f.r.value=(REP[prof.goal]||[10,12])[0]}
  f.onsubmit=e=>{e.preventDefault();sel=f.ex.value;const id=+f.ex.value,k=+f.k.value,old=bestOf(id),isPr=k>0&&old>0&&k>old;
   guest.workouts.push({id:uid(),exercise_id:id,sets:+f.s.value,reps:+f.r.value,weight_kg:k,day:day(),pr:isPr});saveData();workView();toast(isPr?"নতুন রেকর্ড! "+bn(k)+" কেজি":"ওয়ার্কআউট সেভ হয়েছে")};
 }
 function hint(){
- const id=$("#wf").ex.value,ex=exs.find(x=>x.id==id),d=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0],b=bestOf(id);
- $("#last").textContent=d?`আগেরবার (${bn(d.day)}): ${bn(d.sets)}×${bn(d.reps)}, ${bn(d.weight_kg)} কেজি। সেরা: ${bn(b)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
+ const id=$("#wf").ex.value,ex=exs.find(x=>x.id==id),d=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0],b=bestOf(id),hi=(REP[prof.goal]||[10,12])[1],sug=d&&d.weight_kg>0&&d.reps>=hi?` আজ চেষ্টা করুন: ${bn(d.weight_kg+2.5)} কেজি।`:"";
+ $("#last").textContent=d?`আগেরবার (${bn(d.day)}): ${bn(d.sets)}×${bn(d.reps)}, ${bn(d.weight_kg)} কেজি। সেরা: ${bn(b)} কেজি।${sug}`:"এই ব্যায়াম আগে লগ করেননি।";
  $("#tip").innerHTML=(TIPS[ex?.name_en]?esc(TIPS[ex.name_en])+" ":"")+(ex?`<button type=button class=add data-info=${ex.id}>সঠিক ও ভুল ফর্ম দেখুন</button>`:"");
 }
 function foodView(){
@@ -204,7 +204,7 @@ function moreView(){
  tr:trs.length?trs.map(t=>`<div class=li><span><b>${esc(t.name)}</b><br><small>${esc(t.specialty)}${t.city?", "+esc(t.city):""}</small>${t.price_monthly?`<br><small>মাসিক ${bn(t.price_monthly)} টাকা</small>`:""}${t.bio?`<br><small>${esc(t.bio)}</small>`:""}</span>${t.contact?`<small>${esc(t.contact)}</small>`:""}</div>`).join(""):"<p class=mut>ট্রেইনারের তালিকা এখনো তৈরি হচ্ছে। শীঘ্রই এখানে ট্রেইনারের প্রোফাইল, ফি আর যোগাযোগ দেখতে পারবেন।</p>"}[sec];
  shell(`<h1>আরও</h1><div class=chips>${[["plan","আমার প্ল্যান"],["guide","শুরুর গাইড"],["sup","সাপ্লিমেন্ট"],["gym","জিম খুঁজুন"],["tr","ট্রেইনার"]].map(([k,l])=>`<button class="chip ${sec==k?"on":""}" data-sec=${k}>${l}</button>`).join("")}</div><div style="margin-top:12px">${body}</div>`);
  if(sec=="gym")gymList();
- if(sec=="plan")$("#pf").onsubmit=e=>{e.preventDefault();const f=e.target;guest.plan={lv:f.lv.value,dy:+f.dy.value,pl:f.pl.value};saveData();moreView();toast("প্ল্যান তৈরি হয়েছে")};
+ if(sec=="plan")$("#pf").onsubmit=e=>{e.preventDefault();const f=e.target;guest.plan={lv:f.lv.value,dy:+f.dy.value,pl:f.pl.value,start:day()};saveData();moreView();toast("প্ল্যান তৈরি হয়েছে")};
 }
 const CUES={"Squat":"পিঠ সোজা, বুক উঁচু|হাঁটু পায়ের আঙুলের লাইনে|গোড়ালি মাটিতে#হাঁটু ভেতরে ঢুকে যাওয়া|পিঠ কুঁজো হওয়া|গোড়ালি উঠে যাওয়া","Leg Press":"পিঠ আর কোমর সিটে লাগানো|হাঁটু পায়ের আঙুলের দিকে|নিয়ন্ত্রণে নামা#কোমর সিট থেকে উঠে যাওয়া|হাঁটু পুরো লক করা|হাঁটু ভেতরে ঢোকা","Romanian Deadlift":"পিঠ সোজা|কোমর পেছনে ঠেলে নামা|বার পায়ের কাছ দিয়ে#পিঠ কুঁজো করা|বার শরীর থেকে দূরে|হাঁটু বেশি ভাঁজ করে স্কোয়াট বানানো","Bench Press":"কাঁধ পেছনে-নিচে|কব্জি সোজা|বার বুকের নিচের দিকে নামে#কোমর বেঞ্চ থেকে তোলা|কনুই পুরো দুই পাশে মেলে দেওয়া|বার বাউন্স করানো","Incline Dumbbell Press":"কনুই শরীর থেকে ৪৫ ডিগ্রির মতো|ধীরে নামা|কব্জি সোজা#কনুই একদম পাশে ছড়ানো|ডাম্বেল ঝাঁকুনি দিয়ে তোলা|কাঁধ কানের দিকে তোলা","Push-up":"মাথা থেকে গোড়ালি এক লাইন|কনুই শরীরের কাছে|বুক মাটির কাছে নামে#কোমর ঝুলে পড়া|কোমর উঁচু হয়ে যাওয়া|অর্ধেক নামা","Overhead Press":"পেট শক্ত|হাত মাথার ওপর সোজা|কব্জি কনুইয়ের ওপরে#কোমর পেছনে বাঁকানো|ঝাঁকুনি দিয়ে তোলা|কনুই বেশি সামনে","Lateral Raise":"হালকা ওজন|কাঁধের উচ্চতা পর্যন্ত|ধীরে নামা#ঝাঁকুনি দেওয়া|কাঁধ কানের দিকে তোলা|কাঁধের ওপরে তোলা","Lat Pulldown":"বার বুকের ওপরের দিকে টানা|কাঁধ নিচে|সামান্য পেছনে হেলা#বার ঘাড়ের পেছনে টানা|শরীর বেশি দোলানো|কাঁধ কানের দিকে","Seated Row":"পিঠ সোজা|কাঁধের ব্লেড চাপা|ধীরে ফেরা#পিঠ কুঁজো করা|শরীর দোলানো|কাঁধ উঁচু করা","Bicep Curl":"কনুই পাশে স্থির|ধীরে তোলা-নামা|কব্জি সোজা#কনুই সামনে সরানো|শরীর দোলানো|পুরো নামার আগে থামা","Triceps Pushdown":"কনুই পাশে আটকানো|নিচে পুরো সোজা|কাঁধ স্থির#কনুই ছড়ানো|শরীর ঝুঁকিয়ে চাপ দেওয়া|ঝাঁকুনি","Plank":"মাথা থেকে গোড়ালি এক লাইন|পেট শক্ত|কাঁধ কনুইয়ের ঠিক ওপরে#কোমর ঝুলে পড়া|কোমর উঁচু করা|নিঃশ্বাস আটকে রাখা","Crunch":"পেটের পেশি দিয়ে কাঁধ তোলা|ধীরে নামা|কোমর মাটিতে#ঘাড় টানা|ঝাঁকুনি দিয়ে ওঠা|পুরো উঠে বসা","Lunge":"সামনের হাঁটু পায়ের আঙুলের ওপর|পিঠ সোজা|ভারসাম্য রেখে নামা#হাঁটু আঙুল ছাড়িয়ে যাওয়া|শরীর সামনে ঝুঁকে পড়া|খুব ছোট ধাপ","Glute Bridge":"গোড়ালি নিতম্বের কাছে|নিতম্ব চেপে ওপরে তোলা|হাঁটু থেকে কাঁধ এক লাইন#কোমর বেশি বাঁকানো|পা অনেক দূরে|ঘাড় তুলে রাখা","Mountain Climber":"হাত কাঁধের নিচে|কোমর স্থির|হাঁটু ধীরে বুকের দিকে#কোমর উঁচু করা|কোমর ঝুলে পড়া|তাড়াহুড়ায় ভঙ্গি নষ্ট","Superman":"ধীরে হাত-পা তোলা|ঘাড় নিরপেক্ষ|২ সেকেন্ড ধরে রাখা#ঘাড় বেশি পেছনে বাঁকানো|ঝাঁকুনি দিয়ে তোলা|কোমরে ব্যথা হওয়া পর্যন্ত তোলা"};
 const PG={g:{2:[["Squat","Bench Press","Lat Pulldown","Plank"],["Leg Press","Overhead Press","Seated Row","Crunch"]],3:[PLAN.A,PLAN.B,PLAN.C],4:[["Bench Press","Lat Pulldown","Overhead Press","Bicep Curl","Triceps Pushdown"],["Squat","Romanian Deadlift","Plank"],["Incline Dumbbell Press","Seated Row","Lateral Raise","Bicep Curl"],["Leg Press","Romanian Deadlift","Crunch"]]},
@@ -230,19 +230,32 @@ function planBody(){
  <label>কোথায়<select name=pl><option value=g${sl("g","pl")}>জিমে<option value=h${sl("h","pl")}>বাসায়, যন্ত্র ছাড়া</select></label></div>
  <button class=btn>${p?"প্ল্যান আবার বানান":"প্ল্যান বানান"}</button></form>`;
  if(!p)return form+'<p class=mut>প্ল্যান বানালে প্রতিটি ব্যায়ামের সেট-রেপ আর সঠিক ও ভুল ফর্ম এখানে দেখতে পাবেন।</p>';
- const days=PG[p.pl][p.dy],sets=p.lv=="b"?2:3,reps={lose:"১২-১৫",gain:"৮-১২",fit:"১০-১২"}[prof.goal]||"১০-১২",timed=["Plank","Mountain Climber"];
- return form+`<h2 style="margin-top:.4em">আপনার প্ল্যান: সপ্তাহে ${bn(p.dy)} দিন, ${p.pl=="g"?"জিমে":"বাসায়"}</h2>
+ const days=PG[p.pl][p.dy],sets=planSets(p),wk=planWeek(p),reps={lose:"১২-১৫",gain:"৮-১২",fit:"১০-১২"}[prof.goal]||"১০-১২",timed=["Plank","Mountain Climber"];
+ return form+`<h2 style="margin-top:.4em">আপনার প্ল্যান: সপ্তাহে ${bn(p.dy)} দিন, ${p.pl=="g"?"জিমে":"বাসায়"}</h2><div class=panel><b>সপ্তাহ ${bn(wk+1)} / ৪</b><br>${FOCUS[wk]}<br><span class=mut>ট্রেনিংয়ের দিন: ${WKD[p.dy].join(", ")}। বাকি দিন বিশ্রাম বা হালকা হাঁটা। ৪ সপ্তাহ শেষে প্ল্যান আবার প্রথম সপ্তাহ থেকে ঘুরবে, তখন ওজন একটু বেশি রাখুন।</span></div><details><summary>ওয়ার্ম-আপ (৫ মিনিট)</summary><p>হালকা হাঁটা বা জায়গায় জগ, কাঁধ আর কোমর ঘোরানো, শরীরের ওজনে ১০টা স্কোয়াট।</p></details>
  ${days.map((d,i)=>`<details ${i==0?"open":""}><summary>দিন ${"ABCD"[i]}</summary>${d.map(n=>{const x=exs.find(e=>e.name_en==n);if(!x)return"";
   return `<div class=li><span>${esc(x.name_bn)}<br><small>${bn(sets)} সেট × ${timed.includes(n)?(p.lv=="b"?"২০-৩০ সেকেন্ড":"৪০-৬০ সেকেন্ড"):reps+" রেপ"}</small></span><button class=add data-info=${x.id}>ফর্ম দেখুন</button></div>`}).join("")}</details>`).join("")}
- <p class=mut>${p.lv=="b"?"প্রথম ২ সপ্তাহ খুব হালকা ওজনে শুধু ফর্ম শিখুন। ":""}দুই ওয়ার্কআউটের মাঝে অন্তত একদিন বিশ্রাম নিন। শরীরে সমস্যা থাকলে শুরুর আগে ডাক্তারের পরামর্শ নিন।</p>`;
+ <details><summary>কুল-ডাউন (৫ মিনিট)</summary><p>হালকা হাঁটুন, তারপর যে পেশি খাটিয়েছেন সেগুলো ২০-৩০ সেকেন্ড করে ধীরে স্ট্রেচ করুন।</p></details><p class=mut>${p.lv=="b"?"প্রথম ২ সপ্তাহ খুব হালকা ওজনে শুধু ফর্ম শিখুন। ":""}দুই ওয়ার্কআউটের মাঝে অন্তত একদিন বিশ্রাম নিন। শরীরে সমস্যা থাকলে শুরুর আগে ডাক্তারের পরামর্শ নিন।</p>`;
+}
+const REP={lose:[12,15],gain:[8,12],fit:[10,12]};
+const WKD={2:["সোম","বৃহস্পতি"],3:["শনি","সোম","বুধ"],4:["শনি","সোম","বুধ","শুক্র"]};
+const FOCUS=["ফর্ম শিখুন, খুব হালকা ওজনে করুন","প্রতি সেটে ১-২ রেপ বাড়ান","ওজন সামান্য বাড়িয়ে দেখুন","হালকা সপ্তাহ: সেট কমিয়ে শরীরকে বিশ্রাম দিন"];
+function planWeek(p){const d=Math.floor((new Date(day()+"T00:00")-new Date((p.start||day())+"T00:00"))/864e5);return Math.max(0,Math.floor(d/7))%4}
+function planSets(p){const b=p.lv=="b"?2:3;return planWeek(p)==3?Math.max(1,b-1):b}
+function nextDay(p){const n=PG[p.pl][p.dy].length,c=new Set(guest.workouts.filter(r=>r.day>=(p.start||"0")).map(r=>r.day)).size;return c%n}
+function todayPlan(){
+ const p=guest.plan;
+ if(!p)return `<div class=panel>প্ল্যান বানালে আজ কোন ব্যায়াম করবেন, কত সেট আর রেপ, সব এখানে দেখা যাবে।<br><button class=btn data-goplan=1>প্ল্যান বানান</button></div>`;
+ const i=nextDay(p),d=PG[p.pl][p.dy][i];
+ return `<div class=panel><b>আজকের প্ল্যান: দিন ${"ABCD"[i]}</b><br><span class=mut>সপ্তাহ ${bn(planWeek(p)+1)} / ৪, ${bn(planSets(p))} সেট করে। ${FOCUS[planWeek(p)]}</span><div class=chips>${d.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class=chip data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div></div>`;
 }
 app.onclick=e=>{
- const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del],[data-q],[data-mt],[data-sec],[data-gw],[data-info],[data-close]");if(!t)return;
+ const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del],[data-q],[data-mt],[data-sec],[data-gw],[data-info],[data-close],[data-goplan]");if(!t)return;
  if(t.dataset.t){tab=t.dataset.t;show();scrollTo(0,0)}
  else if(t.dataset.ex){const s=$("#wf").ex;s.value=t.dataset.ex;sel=s.value;hint();$("#wf").scrollIntoView({behavior:"smooth"})}
  else if(t.dataset.food){guest.meals.push({id:uid(),food_id:+t.dataset.food,qty:1,day:day(),mt});saveData();foodView();toast("যোগ হয়েছে")}
  else if(t.dataset.mt){mt=t.dataset.mt;foodView()}
  else if(t.dataset.q){const [id,dl]=t.dataset.q.split(":"),r=guest.meals.find(x=>String(x.id)===id);if(r){r.qty+=+dl;if(r.qty<=0)guest.meals=guest.meals.filter(x=>x!==r);saveData();foodView()}}
+ else if(t.dataset.goplan){tab="more";sec="plan";show();scrollTo(0,0)}
  else if(t.dataset.info){openInfo(t.dataset.info)}
  else if(t.dataset.close){$("#sheet").close()}
  else if(t.dataset.sec){sec=t.dataset.sec;moreView()}
