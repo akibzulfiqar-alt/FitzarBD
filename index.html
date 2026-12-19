@@ -36,7 +36,13 @@ nav .on{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--g)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ===== SETUP: Supabase > Project Settings > API theke duto ta paste korun ===== */
-const CFG={url:"https://supabase.com/dashboard/project/wpxcxxgbcxcoxthnfbat/settings/api-keys",key:"sb_publishable_Ted3QRR1oDPNslJ3wWFj1w_dJIa9hDB"};
+const CFG={url:"https://wpxcxxgbcxcoxthnfbat.supabase.co",key:"sb_publishable_Ted3QRR1oDPNslJ3wWFj1w_dJIa9hDB"};
+const STORE="fitzarbd_guest_v1";
+const blankData=()=>({profile:null,meals:[],workouts:[],measurements:[]});
+const loadData=()=>{try{return {...blankData(),...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch{return blankData()}};
+let guest=loadData();
+const saveData=()=>localStorage.setItem(STORE,JSON.stringify(guest));
+const uid=()=>Date.now()+Math.floor(Math.random()*10000);
 const ADS=false; /* pore: true korle #ad slot dekhabe. Web e AdSense, Play Store app e AdMob boshaben */
 const PLAN={A:["Squat","Bench Press","Lat Pulldown","Plank"],B:["Leg Press","Overhead Press","Seated Row","Bicep Curl"],C:["Romanian Deadlift","Incline Dumbbell Press","Lat Pulldown","Triceps Pushdown"]};
 const $=s=>document.querySelector(s),app=$("#app");
@@ -44,44 +50,36 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const fmt=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const day=()=>fmt(new Date()),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return fmt(x)};
-let sb,user,prof,foods=[],exs=[],tab="today",sel=null,q="";
+let sb,prof,foods=[],exs=[],tab="today",sel=null,q="";
 
 async function boot(){
- if(CFG.url.startsWith("PASTE")){app.innerHTML="<main><h1>সেটআপ বাকি</h1><p>index.html এর উপরে Supabase URL আর anon key বসান।</p></main>";return}
- sb=supabase.createClient(CFG.url,CFG.key);
- user=(await sb.auth.getSession()).data.session?.user;
- sb.auth.onAuthStateChange((_e,s)=>{const u=s?.user;if(u?.id!==user?.id){user=u;start()}});
+ try{
+  sb=supabase.createClient(CFG.url,CFG.key);
+  const [f,x]=await Promise.all([
+   sb.from("foods").select("*").order("id"),
+   sb.from("exercises").select("*").order("id")
+  ]);
+  foods=f.data||[];exs=x.data||[];
+ }catch(err){console.error("Reference data load failed",err)}
  start();
 }
-async function start(){
- if(!user)return authView();
- prof=(await sb.from("profiles").select("*").maybeSingle()).data;
+function start(){
+ prof=guest.profile;
  if(!prof)return onboardView();
- if(!foods.length){foods=(await sb.from("foods").select("*").order("id")).data||[];exs=(await sb.from("exercises").select("*").order("id")).data||[]}
  show();
 }
-function authView(){
- app.innerHTML=`<main><div class=logo><img src=logo.png alt=FitzarBD></div><p class=mut>জিমের ওয়ার্কআউট, খাবার আর অগ্রগতি এক জায়গায়।</p>
- <form id=af class=card><label>ইমেইল<input name=e type=email required></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input name=p type=password minlength=6 required></label>
- <p id=msg class=err></p><button class=btn>লগইন</button> <button type=button id=su class="btn ghost">নতুন একাউন্ট</button></form></main>`;
- const go=async up=>{const f=$("#af"),v={email:f.e.value,password:f.p.value};
-  const {data,error}=await(up?sb.auth.signUp(v):sb.auth.signInWithPassword(v));
-  if(error)$("#msg").textContent=error.message;
-  else if(up&&!data.session)$("#msg").textContent="একাউন্ট হয়েছে। ইমেইল কনফার্ম করে লগইন করুন."};
- $("#af").onsubmit=e=>{e.preventDefault();go(false)};$("#su").onclick=()=>go(true);
-}
 function onboardView(){
- app.innerHTML=`<main><h1>আপনার তথ্য</h1><form id=of class=card>
+ app.innerHTML=`<main><div class=logo><img src=logo.png alt=FitzarBD></div><h1>আপনার তথ্য</h1><p class=mut>Guest Mode — আপনার তথ্য এই ডিভাইসের ব্রাউজারে সেভ থাকবে।</p><form id=of class=card>
  <label>নাম<input name=name required></label>
  <div class=row><label>লিঙ্গ<select name=g><option value=m>পুরুষ<option value=f>নারী</select></label><label>বয়স<input name=age type=number min=14 max=80 required></label></div>
  <div class=row><label>উচ্চতা (সেমি)<input name=h type=number min=120 max=220 required></label><label>ওজন (কেজি)<input name=w type=number step=.1 min=30 max=250 required></label></div>
  <label>লক্ষ্য<select name=goal><option value=lose>ওজন কমানো<option value=gain>মাসল বানানো<option value=fit>ফিট থাকা</select></label>
  <p class=mut>ক্যালরি আর প্রোটিনের লক্ষ্য আনুমানিক হিসাব। শরীরে কোনো সমস্যা থাকলে ডাক্তারের পরামর্শ নিন।</p><button class=btn>শুরু করুন</button></form></main>`;
- $("#of").onsubmit=async e=>{e.preventDefault();const f=e.target,w=+f.w.value,h=+f.h.value,a=+f.age.value,goal=f.goal.value;
+ $("#of").onsubmit=e=>{e.preventDefault();const f=e.target,w=+f.w.value,h=+f.h.value,a=+f.age.value,goal=f.goal.value;
   const bmr=10*w+6.25*h-5*a+(f.g.value=="m"?5:-161),adj={lose:-400,gain:300,fit:0}[goal];
-  await sb.from("profiles").insert({name:f.name.value,gender:f.g.value,age:a,height_cm:h,weight_kg:w,goal,
-   kcal_target:Math.round((bmr*1.45+adj)/10)*10,protein_target:Math.round(w*(goal=="fit"?1.2:1.6))});
-  start()};
+  guest.profile={name:f.name.value,gender:f.g.value,age:a,height_cm:h,weight_kg:w,goal,
+   kcal_target:Math.round((bmr*1.45+adj)/10)*10,protein_target:Math.round(w*(goal=="fit"?1.2:1.6))};
+  saveData();start()};
 }
 function shell(html){
  app.innerHTML=`<main>${html}${ADS?'<div id=ad class=card>বিজ্ঞাপন</div>':""}</main><nav>${[["today","আজ"],["work","ওয়ার্কআউট"],["food","খাবার"],["prog","অগ্রগতি"]].map(([k,l])=>`<button data-t=${k} class="${tab==k?"on":""}">${l}</button>`).join("")}</nav>`;
@@ -89,37 +87,37 @@ function shell(html){
 const show=()=>({today:todayView,work:workView,food:foodView,prog:progView})[tab]();
 const bar=(v,t,c)=>`<div class=bar><i style="width:${Math.min(100,v/t*100)}%;background:${c}"></i></div>`;
 
-async function todayView(){
- const d=day(),[m,w]=await Promise.all([sb.from("meal_logs").select("qty,foods(kcal,protein)").eq("day",d),sb.from("workout_logs").select("day").gte("day",ago(60))]);
- let kc=0,pr=0;(m.data||[]).forEach(r=>{kc+=r.qty*r.foods.kcal;pr+=r.qty*r.foods.protein});
- const days=new Set((w.data||[]).map(r=>r.day));let s=0,c=new Date();if(!days.has(d))c.setDate(c.getDate()-1);
- while(days.has(fmt(c))){s++;c.setDate(c.getDate()-1)}
- shell(`<h1>আজকের হিসাব</h1><p class=mut>${esc(prof.name)}</p>
+function todayView(){
+ const d=day(),m=guest.meals.filter(r=>r.day===d),w=guest.workouts;
+ let kc=0,pr=0;m.forEach(r=>{const f=foods.find(x=>x.id==r.food_id);if(f){kc+=r.qty*f.kcal;pr+=r.qty*f.protein}});
+ const days=new Set(w.map(r=>r.day));let streak=0,c=new Date();if(!days.has(d))c.setDate(c.getDate()-1);
+ while(days.has(fmt(c))){streak++;c.setDate(c.getDate()-1)}
+ shell(`<h1>আজকের হিসাব</h1><p class=mut>${esc(prof.name)} · Guest Mode</p>
  <div class=card><div class=mut>প্রোটিন</div><div class=big>${bn(Math.round(pr))}<small> / ${bn(prof.protein_target)} গ্রাম</small></div>${bar(pr,prof.protein_target,"var(--g)")}</div>
  <div class=card><div class=mut>ক্যালরি</div><div class=big>${bn(Math.round(kc))}<small> / ${bn(prof.kcal_target)}</small></div>${bar(kc,prof.kcal_target,"var(--gold)")}</div>
- <div class=card><div class=mut>টানা ওয়ার্কআউট</div><div class=big>${bn(s)}<small> দিন</small></div></div>
- <button class="btn ghost" id=out>লগআউট</button>`);
- $("#out").onclick=()=>sb.auth.signOut();
+ <div class=card><div class=mut>টানা ওয়ার্কআউট</div><div class=big>${bn(streak)}<small> দিন</small></div></div>
+ <p class=mut>তথ্য এই ব্রাউজারেই সংরক্ষিত হচ্ছে। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে যাবে না।</p>
+ <button class="btn ghost" id=reset>প্রোফাইল রিসেট</button>`);
+ $("#reset").onclick=()=>{if(confirm("সব Guest Mode তথ্য মুছে নতুন করে শুরু করবেন?")){guest=blankData();saveData();start()}};
 }
-async function workView(){
- const {data:logs}=await sb.from("workout_logs").select("*,exercises(name_bn)").eq("day",day()).order("id");
+function workView(){
+ const logs=guest.workouts.filter(r=>r.day===day()).map(r=>({...r,exercises:exs.find(x=>x.id==r.exercise_id)||{name_bn:"অজানা ব্যায়াম"}}));
  shell(`<h1>ওয়ার্কআউট</h1>
  <div class=card><div class=mut>শুরুর প্ল্যান: সপ্তাহে ৩ দিন (দিন A, B, C), মাঝে একদিন বিশ্রাম। ব্যায়াম ছুঁয়ে নিচের ফর্মে বসান।</div>
  ${Object.entries(PLAN).map(([k,v])=>`<h2>দিন ${k}</h2><div class=chips>${v.map(n=>exs.find(x=>x.name_en==n)).filter(Boolean).map(x=>`<button class=chip data-ex=${x.id}>${esc(x.name_bn)}</button>`).join("")}</div>`).join("")}</div>
  <form id=wf class=card><label>ব্যায়াম<select name=ex>${exs.map(x=>`<option value=${x.id} ${sel==x.id?"selected":""}>${esc(x.name_bn)}</option>`).join("")}</select></label>
- <p id=last class=mut></p>
- <div class=row3><label>সেট<input name=s type=number min=1 value=3></label><label>রেপ<input name=r type=number min=1 value=10></label><label>ওজন (কেজি)<input name=k type=number step=.5 min=0 value=0></label></div>
+ <p id=last class=mut></p><div class=row3><label>সেট<input name=s type=number min=1 value=3></label><label>রেপ<input name=r type=number min=1 value=10></label><label>ওজন (কেজি)<input name=k type=number step=.5 min=0 value=0></label></div>
  <button class=btn>সেভ করুন</button></form>
  <h2>আজকের লগ</h2>${logs.length?logs.map(l=>`<div class="card item"><span>${esc(l.exercises.name_bn)}<br><small class=mut>${bn(l.sets)} সেট × ${bn(l.reps)} রেপ, ${bn(l.weight_kg)} কেজি</small></span><button class=x data-del=workout_logs:${l.id}>মুছুন</button></div>`).join(""):"<p class=mut>আজ এখনো কিছু লগ হয়নি। উপর থেকে একটা ব্যায়াম বেছে শুরু করুন।</p>"}`);
  const f=$("#wf");f.ex.onchange=hint;hint();
- f.onsubmit=async e=>{e.preventDefault();sel=f.ex.value;await sb.from("workout_logs").insert({exercise_id:+f.ex.value,sets:+f.s.value,reps:+f.r.value,weight_kg:+f.k.value,day:day()});workView()};
+ f.onsubmit=e=>{e.preventDefault();sel=f.ex.value;guest.workouts.push({id:uid(),exercise_id:+f.ex.value,sets:+f.s.value,reps:+f.r.value,weight_kg:+f.k.value,day:day()});saveData();workView()};
 }
-async function hint(){
- const id=$("#wf").ex.value,{data}=await sb.from("workout_logs").select("sets,reps,weight_kg,day").eq("exercise_id",id).order("id",{ascending:false}).limit(1);
- $("#last").textContent=data?.[0]?`আগেরবার (${bn(data[0].day)}): ${bn(data[0].sets)}×${bn(data[0].reps)}, ${bn(data[0].weight_kg)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
+function hint(){
+ const id=$("#wf").ex.value,data=guest.workouts.filter(x=>x.exercise_id==id).sort((a,b)=>b.id-a.id)[0];
+ $("#last").textContent=data?`আগেরবার (${bn(data.day)}): ${bn(data.sets)}×${bn(data.reps)}, ${bn(data.weight_kg)} কেজি`:"এই ব্যায়াম আগে লগ করেননি।";
 }
-async function foodView(){
- const {data:m}=await sb.from("meal_logs").select("id,qty,foods(*)").eq("day",day()).order("id");
+function foodView(){
+ const m=guest.meals.filter(r=>r.day===day()).map(r=>({...r,foods:foods.find(f=>f.id==r.food_id)||{name_bn:"অজানা খাবার",serving:"",kcal:0,protein:0}}));
  let kc=0,pr=0;m.forEach(r=>{kc+=r.qty*r.foods.kcal;pr+=r.qty*r.foods.protein});
  shell(`<h1>খাবার</h1><div class=card><b>${bn(Math.round(pr))}</b> গ্রাম প্রোটিন, <b>${bn(Math.round(kc))}</b> ক্যালরি আজ পর্যন্ত</div>
  <input id=fq class=search placeholder="খাবার খুঁজুন: ভাত, ডাল, ডিম" value="${esc(q)}"><div id=fl></div>
@@ -130,23 +128,25 @@ function foodList(){
  const s=q.trim().toLowerCase(),r=foods.filter(f=>!s||f.name_bn.includes(s)||f.name_en.toLowerCase().includes(s)).slice(0,8);
  $("#fl").innerHTML=r.map(f=>`<div class="card item"><span>${esc(f.name_bn)} <small class=mut>${esc(f.serving)}</small><br><small class=mut>${bn(f.kcal)} ক্যালরি, ${bn(f.protein)} গ্রাম প্রোটিন</small></span><button class=add data-food=${f.id}>যোগ করুন</button></div>`).join("")||"<p class=mut>এই নামে খাবার পাওয়া যায়নি।</p>";
 }
-async function progView(){
- const {data:ms}=await sb.from("measurements").select("*").order("day");
+function progView(){
+ const ms=[...guest.measurements].sort((a,b)=>a.day.localeCompare(b.day));
  const v=ms.filter(x=>x.weight_kg).map(x=>+x.weight_kg);
  let g="<p class=mut>দুই দিন মাপ নিলে ওজনের গ্রাফ দেখা যাবে।</p>";
  if(v.length>1){const lo=Math.min(...v),sp=Math.max(...v)-lo||1;
   g=`<div class=card><div class=mut>ওজন: ${bn(v[0])} থেকে ${bn(v.at(-1))} কেজি</div><svg viewBox="-4 0 308 80" role=img aria-label="ওজনের গ্রাফ"><polyline fill=none stroke="var(--g)" stroke-width=3 stroke-linejoin=round points="${v.map((y,i)=>`${i*300/(v.length-1)},${72-(y-lo)/sp*64}`).join(" ")}"/></svg></div>`}
  shell(`<h1>অগ্রগতি</h1><form id=mf class=card><div class=row><label>ওজন (কেজি)<input name=w type=number step=.1 required></label><label>কোমর (ইঞ্চি)<input name=wa type=number step=.1></label></div><button class=btn>আজকের মাপ সেভ করুন</button></form>${g}
  <h2>ইতিহাস</h2>${[...ms].reverse().map(x=>`<div class="card item"><span>${bn(x.day)}<br><small class=mut>${bn(x.weight_kg??"-")} কেজি${x.waist_in?`, কোমর ${bn(x.waist_in)} ইঞ্চি`:""}</small></span><button class=x data-del=measurements:${x.id}>মুছুন</button></div>`).join("")||"<p class=mut>এখনো কোনো মাপ নেই।</p>"}`);
- $("#mf").onsubmit=async e=>{e.preventDefault();const f=e.target;
-  await sb.from("measurements").upsert({day:day(),weight_kg:+f.w.value,waist_in:f.wa.value?+f.wa.value:null},{onConflict:"user_id,day"});progView()};
+ $("#mf").onsubmit=e=>{e.preventDefault();const f=e.target,existing=guest.measurements.find(x=>x.day===day());
+  if(existing){existing.weight_kg=+f.w.value;existing.waist_in=f.wa.value?+f.wa.value:null}
+  else guest.measurements.push({id:uid(),day:day(),weight_kg:+f.w.value,waist_in:f.wa.value?+f.wa.value:null});
+  saveData();progView()};
 }
-app.onclick=async e=>{
+app.onclick=e=>{
  const t=e.target.closest("[data-t],[data-ex],[data-food],[data-del]");if(!t)return;
  if(t.dataset.t){tab=t.dataset.t;show()}
  else if(t.dataset.ex){const s=$("#wf").ex;s.value=t.dataset.ex;sel=s.value;hint();$("#wf").scrollIntoView({behavior:"smooth"})}
- else if(t.dataset.food){await sb.from("meal_logs").insert({food_id:+t.dataset.food,qty:1,day:day()});foodView()}
- else if(t.dataset.del){const [tb,id]=t.dataset.del.split(":");await sb.from(tb).delete().eq("id",id);show()}
+ else if(t.dataset.food){guest.meals.push({id:uid(),food_id:+t.dataset.food,qty:1,day:day()});saveData();foodView()}
+ else if(t.dataset.del){const [tb,id]=t.dataset.del.split(":");const key=tb==="workout_logs"?"workouts":tb==="meal_logs"?"meals":"measurements";guest[key]=guest[key].filter(x=>String(x.id)!==id);saveData();show()}
 };
 app.oninput=e=>{if(e.target.id=="fq"){q=e.target.value;foodList()}};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
